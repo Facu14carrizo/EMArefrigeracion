@@ -151,32 +151,32 @@ export const stats = [
 // ⚠️ Reseñas de EJEMPLO: reemplazar por reseñas reales de clientes.
 export const reviews = [
   {
-    name: 'Laura G.',
+    name: 'Laura González',
     zone: 'General Pacheco',
     text: 'Me explicó todo lo que hacía. El aire volvió a enfriar como nuevo y dejó todo limpio. Súper recomendable.',
   },
   {
-    name: 'Martín R.',
+    name: 'Martín Rodríguez',
     zone: 'Benavídez',
     text: 'Instalación prolija, con vacío y prueba de funcionamiento. Se nota que sabe. Puntual y responsable.',
   },
   {
-    name: 'Carolina P.',
+    name: 'Carolina Pereyra',
     zone: 'Tigre',
     text: 'Tenía goteo y olor feo. Hizo el mantenimiento completo y quedó perfecto. Ya lo agendé para el año que viene.',
   },
   {
-    name: 'Diego M.',
+    name: 'Diego Morales',
     zone: 'San Isidro',
     text: 'Me arregló un split que en otro lado me querían cambiar. En dos horas quedó tirando aire frío y silencioso.',
   },
   {
-    name: 'Sofía L.',
+    name: 'Sofía Ledesma',
     zone: 'San Fernando',
     text: 'Muy buena atención y trato claro desde el primer mensaje. Cumplió con el horario y el presupuesto acordado.',
   },
   {
-    name: 'Nicolás V.',
+    name: 'Nicolás Vázquez',
     zone: 'Las Tunas · Delfino',
     text: 'Vino por una heladera que no enfriaba y además hizo la limpieza del aire. Excelente predisposición y garantía.',
   },
