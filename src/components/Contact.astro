@@ -80,10 +80,10 @@ import { site, waLink, navLinks } from '../data/site';
     </div>
   </div>
 
-  <!-- Marca gigante de fondo que se desliza con el scroll -->
-  <div class="pointer-events-none relative mt-10 overflow-hidden select-none" aria-hidden="true">
-    <p class="footer-wordmark font-display text-[17vw] leading-[0.82] font-bold tracking-tighter whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(125_211_252/.18)] sm:text-[13vw]">
-      EMA REFRIGERACIÓN · EMA REFRIGERACIÓN
+  <!-- Marca gigante de fondo con "EMA REFRIGERACIÓN" completo y legible -->
+  <div class="pointer-events-none relative mt-10 overflow-hidden px-3 text-center select-none" aria-hidden="true">
+    <p class="footer-wordmark font-display text-[8.8vw] leading-[0.95] font-bold tracking-tight whitespace-nowrap text-ice-2/10 [-webkit-text-stroke:1.2px_rgb(125_211_252/.42)] sm:text-[8vw]">
+      EMA REFRIGERACIÓN
     </p>
   </div>
 
@@ -170,8 +170,8 @@ import { site, waLink, navLinks } from '../data/site';
       scaleX: 1, opacity: 0.9, duration: 1.2, ease: 'power2.out',
       scrollTrigger: { trigger: '.site-footer', start: 'top 92%', once: true },
     });
-    gsap.fromTo('.footer-wordmark', { xPercent: 0 }, {
-      xPercent: -24, ease: 'none',
+    gsap.fromTo('.footer-wordmark', { y: 26, scale: 0.94, opacity: 0.35 }, {
+      y: 0, scale: 1, opacity: 1, ease: 'none',
       scrollTrigger: { trigger: '.site-footer', start: 'top bottom', end: 'bottom bottom', scrub: 0.5 },
     });
     gsap.from('.wa-float', { scale: 0, duration: 0.8, ease: 'back.out(2)', delay: 2 });
