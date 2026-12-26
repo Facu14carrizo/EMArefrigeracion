@@ -30,29 +30,29 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
       <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.03)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"></div>
 
       <!-- Barra superior: estado + switch -->
-      <div class="relative z-10 flex flex-col items-center justify-between gap-5 p-5 sm:flex-row sm:p-7">
-        <div class="ac-status flex items-center gap-3">
-          <span class="ac-status-dot relative grid size-11 place-items-center rounded-2xl bg-amber-500/15 text-amber-400">
+      <div class="relative z-20 flex flex-col items-center justify-between gap-5 p-5 sm:flex-row sm:p-7">
+        <div class="ac-status flex items-center gap-3 text-left">
+          <span class="ac-status-dot relative grid size-11 shrink-0 place-items-center rounded-2xl bg-amber-500/15 text-amber-400">
             <span class="ac-status-ico font-display text-lg">⚠</span>
           </span>
           <div>
-            <p class="ac-status-title font-display text-lg font-semibold">Equipo forzado y con fallas</p>
-            <p class="ac-status-sub text-sm text-snow/50">Trabajando al límite en 16°C · Sin mantenimiento</p>
+            <p class="ac-status-title font-display text-lg font-semibold leading-snug">Equipo forzado y con fallas</p>
+            <p class="ac-status-sub text-sm text-snow/55">Trabajando al límite en 16°C · Sin mantenimiento</p>
           </div>
         </div>
 
-        <div class="flex flex-col items-center gap-2">
+        <div class="flex w-full flex-col items-center gap-2 sm:w-auto">
           <button
             id="ac-switch"
             type="button"
             role="switch"
             aria-checked="false"
             aria-label="Cambiar entre equipo fallando y equipo solucionado"
-            class="ac-switch relative grid w-[300px] grid-cols-2 rounded-full border border-white/15 bg-black/40 p-1.5 text-sm font-semibold shadow-[inset_0_2px_10px_rgb(0_0_0/.5)] sm:w-[340px]"
+            class="ac-switch relative z-20 grid w-full max-w-[340px] cursor-pointer touch-manipulation select-none grid-cols-2 rounded-full border border-white/15 bg-black/40 p-1.5 text-sm font-semibold shadow-[inset_0_2px_10px_rgb(0_0_0/.5)] sm:w-[340px]"
           >
-            <span class="ac-knob absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-linear-to-b from-amber-400 to-orange-500 shadow-[0_6px_24px_-4px_rgb(245_158_11/.7)]"></span>
-            <span class="ac-lbl-bad relative z-10 flex items-center justify-center gap-1.5 py-3 text-ink">⚠ Fallando</span>
-            <span class="ac-lbl-good relative z-10 flex items-center justify-center gap-1.5 py-3 text-snow/60">❄ Solucionado</span>
+            <span class="ac-knob pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-linear-to-b from-amber-400 to-orange-500 shadow-[0_6px_24px_-4px_rgb(245_158_11/.7)]"></span>
+            <span class="ac-lbl-bad pointer-events-none relative z-10 flex items-center justify-center gap-1.5 py-3 text-ink">⚠ Fallando</span>
+            <span class="ac-lbl-good pointer-events-none relative z-10 flex items-center justify-center gap-1.5 py-3 text-snow/60">❄ Solucionado</span>
           </button>
           <p class="ac-hint text-xs text-snow/50">👆 Tocá para solucionarlo</p>
         </div>
@@ -366,7 +366,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     q('.ac-lbl-bad').classList.toggle('text-snow/60', fixed);
     q('.ac-lbl-good').classList.toggle('text-ink', fixed);
     q('.ac-lbl-good').classList.toggle('text-snow/60', !fixed);
-    q('.ac-hint').textContent = fixed ? '↺ Tocá para ver cómo estaba' : '👆 Tocá para solucionarlo';
+    q('.ac-hint').textContent = fixed ? '↺ Tocá para volver a ver cómo fallaba' : '👆 Tocá para solucionarlo';
 
     if (fixed) {
       vib.pause();
@@ -428,8 +428,8 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     tl.to('.ac-status > *', { opacity: 0, y: -8, duration: 0.2, stagger: 0.04 }, 0)
       .add(() => {
         q('.ac-status-ico').textContent = fixed ? '❄' : '⚠';
-        q('.ac-status-title').textContent = fixed ? 'Funcionando optimizado' : 'Equipo forzado y con fallas';
-        q('.ac-status-sub').textContent = fixed ? 'Aire optimizado a 24°C por EMA Refrigeración' : 'Trabajando al límite en 16°C · Sin mantenimiento';
+        q('.ac-status-title').textContent = fixed ? 'Resultado tras los servicios de EMA' : 'Equipo forzado y con fallas';
+        q('.ac-status-sub').textContent = fixed ? 'Así queda después de aplicar nuestros servicios: optimizado a 24°C' : 'Trabajando al límite en 16°C · Sin mantenimiento';
       }, 0.22)
       .to('.ac-status > *', { opacity: 1, y: 0, duration: 0.4, stagger: 0.05 }, 0.25);
 
@@ -459,9 +459,9 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
   sw.addEventListener('click', () => setState(!fixed));
   window.addEventListener('ac:toggle', () => setState(!fixed));
 
-  // Invita a tocar el botón cuando la sección entra en pantalla
-  if (!reduce) {
-    const nudge = gsap.to(sw, { scale: 1.04, duration: 0.6, yoyo: true, repeat: -1, ease: 'sine.inOut', paused: true });
+  // Invita a tocar el botón solo en pantallas con puntero fino (evita bloquear taps en móvil)
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    const nudge = gsap.to(sw, { scale: 1.03, duration: 0.7, yoyo: true, repeat: -1, ease: 'sine.inOut', paused: true });
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !fixed) nudge.play(); else { nudge.pause(); gsap.to(sw, { scale: 1, duration: 0.2 }); }
     }, { threshold: 0.4 }).observe(sw);
