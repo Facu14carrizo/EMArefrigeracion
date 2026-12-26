@@ -7,23 +7,23 @@ const bad = ['Flujo débil', 'Consumo alto', 'Mal olor', 'No enfría'];
 const good = ['100% frío', 'Aire limpio', 'Ahorro de energía', 'Silencioso'];
 const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
 ---
-<section id="diferencia" class="ac-section relative pt-28 pb-16 sm:pt-32 sm:pb-20">
+<section id="diferencia" class="ac-section relative py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-5">
     <div class="mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
       <div class="max-w-2xl">
         <p class="eyebrow mb-4">La diferencia se siente</p>
-        <h1 class="font-display text-4xl leading-[1.02] font-semibold tracking-tight sm:text-6xl">
+        <h2 class="font-display text-4xl leading-[1.02] font-semibold tracking-tight sm:text-6xl">
           Así tira tu aire <span class="ac-h-bad text-amber-400">hoy</span>.<br />
           Así lo deja <span class="text-gradient">EMA</span>.
-        </h1>
+        </h2>
       </div>
       <p class="max-w-sm text-snow/60">
         Un equipo sin mantenimiento pierde caudal, consume más y llena tu casa de polvo.
-        Tocá el botón y mirá lo que cambia un trabajo bien hecho.
+        Tocá el botón o el aire y mirá lo que cambia un trabajo bien hecho.
       </p>
     </div>
 
-    <div class="ac-card relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2">
+    <div class="ac-card relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2" data-state="broken">
       <!-- Ambientes de color -->
       <div class="ac-glow-bad pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_10%,rgb(245_158_11/.22),transparent_70%),radial-gradient(50%_50%_at_50%_100%,rgb(244_63_94/.12),transparent_70%)]"></div>
       <div class="ac-glow-good pointer-events-none absolute inset-0 opacity-0 bg-[radial-gradient(70%_60%_at_50%_10%,rgb(56_189_248/.28),transparent_70%),radial-gradient(60%_50%_at_50%_100%,rgb(125_211_252/.14),transparent_70%)]"></div>
@@ -70,9 +70,9 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
         <div class="ac-mist pointer-events-none absolute inset-x-[5%] top-[18%] bottom-0 rounded-[50%] opacity-0 bg-[radial-gradient(ellipse_at_top,rgb(125_211_252/.28),transparent_68%)] blur-2xl"></div>
         <canvas class="ac-canvas absolute inset-0 h-full w-full"></canvas>
 
-        <div class="absolute inset-x-0 top-[3%] mx-auto w-[92%] max-w-[720px]">
+        <div class="pointer-events-none absolute inset-x-0 top-[3%] mx-auto w-[92%] max-w-[720px]">
           <div class="ac-unit will-change-transform">
-            <svg class="ac-svg w-full overflow-visible" viewBox="0 0 760 250" role="img" aria-label="Aire acondicionado split">
+            <svg class="ac-svg pointer-events-none w-full overflow-visible" viewBox="0 0 760 250" role="img" aria-label="Aire acondicionado split">
               <defs>
                 <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#ffffff" />
@@ -189,7 +189,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
             </ul>
             <ul class="ac-chips-good col-start-1 row-start-1 flex flex-wrap items-end justify-center gap-2">
               {good.map((t) => (
-                <li class="ac-chip invisible rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-xs font-medium text-sky-100 backdrop-blur sm:text-sm">✓ {t}</li>
+                <li class="ac-chip rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-xs font-medium text-sky-100 backdrop-blur sm:text-sm">✓ {t}</li>
               ))}
             </ul>
           </div>
@@ -209,7 +209,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
               <span class={`ac-metric-val ac-val-${m.k} font-display font-semibold text-amber-300`} data-bad={m.bad} data-good={m.good}>{m.bad}</span>
             </div>
             <div class="h-1.5 overflow-hidden rounded-full bg-white/10">
-              <div class={`ac-bar ac-bar-${m.k} h-full rounded-full bg-amber-400`} style={`width:${m.w0}%`} data-w0={m.w0} data-w1={m.w1}></div>
+              <div class={`ac-bar ac-bar-${m.k} h-full rounded-full bg-amber-400`} style={`--w0:${m.w0}%;--w1:${m.w1}%`} data-w0={m.w0} data-w1={m.w1}></div>
             </div>
           </div>
         ))}
@@ -218,6 +218,54 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
   </div>
 </section>
 
+<style>
+  /* Estado sincronizado por CSS (nunca se traba aunque se toque rápido) */
+  .ac-knob {
+    transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), background-image 0.35s, box-shadow 0.35s;
+  }
+  .ac-card[data-state="fixed"] .ac-knob {
+    transform: translateX(100%);
+    background-image: linear-gradient(to bottom, #7dd3fc, #0ea5e9);
+    box-shadow: 0 6px 24px -4px rgba(56, 189, 248, 0.8);
+  }
+  .ac-lbl-bad, .ac-lbl-good { transition: color 0.3s ease; }
+  .ac-card[data-state="fixed"] .ac-lbl-bad { color: rgb(248 250 252 / 0.6); }
+  .ac-card[data-state="fixed"] .ac-lbl-good { color: #070b14; }
+
+  .ac-glow-bad, .ac-glow-good, .ac-haze, .ac-mist { transition: opacity 0.9s ease; }
+  .ac-card[data-state="broken"] .ac-glow-bad,
+  .ac-card[data-state="broken"] .ac-haze { opacity: 1; }
+  .ac-card[data-state="broken"] .ac-glow-good,
+  .ac-card[data-state="broken"] .ac-mist { opacity: 0; }
+  .ac-card[data-state="fixed"] .ac-glow-bad,
+  .ac-card[data-state="fixed"] .ac-haze { opacity: 0; }
+  .ac-card[data-state="fixed"] .ac-glow-good,
+  .ac-card[data-state="fixed"] .ac-mist { opacity: 1; }
+
+  .ac-chips-bad, .ac-chips-good { transition: opacity 0.35s ease, transform 0.4s ease; }
+  .ac-card[data-state="broken"] .ac-chips-bad { opacity: 1; transform: translateY(0); }
+  .ac-card[data-state="broken"] .ac-chips-good { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .ac-card[data-state="fixed"] .ac-chips-bad { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .ac-card[data-state="fixed"] .ac-chips-good { opacity: 1; transform: translateY(0); }
+
+  .ac-bar {
+    width: var(--w0);
+    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.5s ease;
+  }
+  .ac-card[data-state="fixed"] .ac-bar {
+    width: var(--w1);
+    background-color: #38bdf8;
+  }
+
+  .ac-status-dot { transition: background-color 0.35s, color 0.35s; }
+  .ac-card[data-state="fixed"] .ac-status-dot {
+    background-color: rgb(56 189 248 / 0.15);
+    color: #7dd3fc;
+  }
+  .ac-metric-val { transition: color 0.35s; }
+  .ac-card[data-state="fixed"] .ac-metric-val { color: #7dd3fc; }
+</style>
+
 <script>
   import { gsap } from 'gsap';
 
@@ -225,6 +273,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const q = <T extends Element = HTMLElement>(s: string) => section.querySelector(s) as T;
 
+  const card = q<HTMLElement>('.ac-card');
   const stage = q('.ac-stage');
   const canvas = q<HTMLCanvasElement>('.ac-canvas');
   const ctx = canvas.getContext('2d')!;
@@ -357,118 +406,78 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
   const ledDot = q<SVGCircleElement>('#ac-led-dot');
 
   function setState(next: boolean) {
-    // Cancela cualquier animación anterior para que nunca se peleen ni se traben
+    fixed = next;
+
+    // 1. Actualización síncrona de UI (100% confiable, nunca se traba)
+    card.dataset.state = fixed ? 'fixed' : 'broken';
+    sw.setAttribute('aria-checked', String(fixed));
+    q('.ac-hint').textContent = fixed ? '↺ Tocá el botón o el aire para volver a ver cómo fallaba' : '👆 Tocá el botón o el aire para solucionarlo';
+    q('.ac-status-ico').textContent = fixed ? '❄' : '⚠';
+    q('.ac-status-title').textContent = fixed ? 'Resultado tras los servicios de EMA' : 'Equipo forzado y con fallas';
+    q('.ac-status-sub').textContent = fixed ? 'Así queda después de aplicar nuestros servicios: optimizado a 24°C' : 'Trabajando al límite en 16°C · Sin mantenimiento';
+    section.querySelectorAll<HTMLElement>('.ac-metric-val').forEach((v) => {
+      v.textContent = (fixed ? v.dataset.good : v.dataset.bad) || '';
+    });
+    window.dispatchEvent(new CustomEvent('ac:state', { detail: { fixed } }));
+
+    // 2. Animaciones fluidas de aire / SVG / temperatura con GSAP
     activeTl?.kill();
     swing?.kill();
     louverSwing?.kill();
     swing = null;
     louverSwing = null;
-    gsap.killTweensOf([flow, temp, '#ac-sweep', '.ac-flash', '.ac-knob', '.ac-status > *, .ac-chips-bad .ac-chip, .ac-chips-good .ac-chip']);
+    gsap.killTweensOf([flow, temp, '#ac-sweep', '.ac-flash']);
 
-    fixed = next;
-    sw.setAttribute('aria-checked', String(fixed));
-    window.dispatchEvent(new CustomEvent('ac:state', { detail: { fixed } }));
     const d = reduce ? 0.01 : 1;
     const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
     activeTl = tl;
-
-    // Switch
-    tl.to('.ac-knob', {
-      xPercent: fixed ? 100 : 0, duration: 0.55 * d, ease: 'back.out(1.4)',
-      backgroundImage: fixed ? 'linear-gradient(to bottom, #7dd3fc, #0ea5e9)' : 'linear-gradient(to bottom, #fbbf24, #f97316)',
-      boxShadow: fixed ? '0 6px 24px -4px rgba(56,189,248,.8)' : '0 6px 24px -4px rgba(245,158,11,.7)',
-    }, 0);
-    q('.ac-lbl-bad').classList.toggle('text-ink', !fixed);
-    q('.ac-lbl-bad').classList.toggle('text-snow/60', fixed);
-    q('.ac-lbl-good').classList.toggle('text-ink', fixed);
-    q('.ac-lbl-good').classList.toggle('text-snow/60', !fixed);
-    q('.ac-hint').textContent = fixed ? '↺ Tocá el botón o el aire para volver a ver cómo fallaba' : '👆 Tocá el botón o el aire para solucionarlo';
 
     if (fixed) {
       vib.pause();
       blink.pause();
       tl.to(unit, { x: 0, y: 0, rotation: 0, duration: 0.3 * d }, 0)
-        .fromTo('#ac-sweep', { x: -260, opacity: 1 }, { x: 1150, duration: 1.1 * d, ease: 'power2.inOut' }, 0.1)
-        .fromTo('.ac-flash', { opacity: 0 }, { opacity: 1, duration: 0.25 * d, yoyo: true, repeat: 1, ease: 'power2.out' }, 0.35)
-        .to('#ac-dirt, #ac-stains, #ac-louver-dirt', { opacity: 0, duration: 0.9 * d, stagger: 0.05 }, 0.3)
-        .to('#ac-led-dot, #ac-led-tag', { opacity: 1, duration: 0.3 }, 0.4)
+        .fromTo('#ac-sweep', { x: -260, opacity: 1 }, { x: 1150, duration: 1.0 * d, ease: 'power2.inOut' }, 0.05)
+        .fromTo('.ac-flash', { opacity: 0 }, { opacity: 1, duration: 0.22 * d, yoyo: true, repeat: 1, ease: 'power2.out' }, 0.25)
+        .to('#ac-dirt, #ac-stains, #ac-louver-dirt', { opacity: 0, duration: 0.75 * d, stagger: 0.04 }, 0.2)
+        .to('#ac-led-dot, #ac-led-tag', { opacity: 1, duration: 0.25 }, 0.25)
         .add(() => {
           ledTag.textContent = 'ÓPTIMO';
           ledTag.setAttribute('fill', '#38bdf8');
           ledDot.setAttribute('fill', '#38bdf8');
-        }, 0.4)
-        .to(led, { fill: '#7dd3fc', duration: 0.8 * d }, 0.5)
-        .to('#ac-ventglow', { opacity: 0.55, duration: 1.2 * d }, 0.6)
-        .to('#ac-slats', { stroke: '#38bdf8', duration: 1 * d }, 0.6)
-        .to('#ac-louver', { y: 4, scaleY: 1, duration: 1.1 * d, ease: 'power2.out' }, 0.6)
-        .to(flow, { h: 1, duration: 2.2 * d, ease: 'power2.inOut' }, 0.5)
-        .to('.ac-glow-bad, .ac-haze', { opacity: 0, duration: 1.2 * d }, 0.3)
-        .to('.ac-glow-good, .ac-mist', { opacity: 1, duration: 1.4 * d }, 0.5)
-        .to(temp, { v: 24, duration: 2.4 * d, ease: 'power2.inOut', onUpdate: () => { led.textContent = `${Math.round(temp.v)}°`; } }, 0.4)
+        }, 0.25)
+        .to(led, { fill: '#7dd3fc', duration: 0.6 * d }, 0.3)
+        .to('#ac-ventglow', { opacity: 0.55, duration: 0.9 * d }, 0.35)
+        .to('#ac-slats', { stroke: '#38bdf8', duration: 0.8 * d }, 0.35)
+        .to('#ac-louver', { y: 4, scaleY: 1, duration: 0.9 * d, ease: 'power2.out' }, 0.35)
+        .to(flow, { h: 1, duration: 1.6 * d, ease: 'power2.inOut' }, 0.2)
+        .to(temp, { v: 24, duration: 1.8 * d, ease: 'power2.inOut', onUpdate: () => { led.textContent = `${Math.round(temp.v)}°`; } }, 0.2)
         .add(() => {
-          if (reduce) return;
-          // Aletas: barrido horizontal suave sincronizado con la dirección del flujo
+          if (reduce || !fixed) return;
           gsap.set(flow, { tilt: -0.32 });
           swing = gsap.to(flow, {
             tilt: 0.32, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1,
             onUpdate: () => gsap.set('#ac-slats', { skewX: flow.tilt * -34, svgOrigin: '380 170' }),
           });
           louverSwing = gsap.to('#ac-louver', { y: 9, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-        }, 1.4);
+        }, 1.0);
     } else {
-      tl.to('#ac-slats', { skewX: 0, stroke: '#2a3a58', svgOrigin: '380 170', duration: 0.6 * d }, 0)
-        .to(flow, { tilt: 0.08, duration: 0.6 * d }, 0)
-        .to(flow, { h: 0, duration: 1.4 * d }, 0)
-        .to('#ac-louver', { y: -10, scaleY: 0.85, duration: 0.6 * d, ease: 'back.in(2)' }, 0)
-        .to('#ac-dirt', { opacity: 1, duration: 0.8 * d }, 0.1)
-        .to('#ac-stains', { opacity: 0.5, duration: 0.8 * d }, 0.1)
-        .to('#ac-louver-dirt', { opacity: 0.45, duration: 0.8 * d }, 0.1)
+      tl.to('#ac-slats', { skewX: 0, stroke: '#2a3a58', svgOrigin: '380 170', duration: 0.5 * d }, 0)
+        .to(flow, { tilt: 0.08, duration: 0.5 * d }, 0)
+        .to(flow, { h: 0, duration: 1.2 * d }, 0)
+        .to('#ac-louver', { y: -10, scaleY: 0.85, duration: 0.5 * d, ease: 'back.in(2)' }, 0)
+        .to('#ac-dirt', { opacity: 1, duration: 0.65 * d }, 0.05)
+        .to('#ac-stains', { opacity: 0.5, duration: 0.65 * d }, 0.05)
+        .to('#ac-louver-dirt', { opacity: 0.45, duration: 0.65 * d }, 0.05)
         .add(() => {
           ledTag.textContent = 'FORZADO';
           ledTag.setAttribute('fill', '#f43f5e');
           ledDot.setAttribute('fill', '#f43f5e');
-        }, 0.2)
-        .to(led, { fill: '#f59e0b', duration: 0.6 * d }, 0.2)
-        .to('#ac-ventglow', { opacity: 0, duration: 0.6 * d }, 0)
-        .to('.ac-glow-bad, .ac-haze', { opacity: 1, duration: 1 * d }, 0)
-        .to('.ac-glow-good, .ac-mist', { opacity: 0, duration: 0.8 * d }, 0)
-        .to(temp, { v: 16, duration: 1.6 * d, onUpdate: () => { led.textContent = `${Math.round(temp.v)}°`; } }, 0.2)
-        .add(() => { if (!reduce) vib.play(); blink.play(); }, 0.6);
+        }, 0.15)
+        .to(led, { fill: '#f59e0b', duration: 0.5 * d }, 0.15)
+        .to('#ac-ventglow', { opacity: 0, duration: 0.5 * d }, 0)
+        .to(temp, { v: 16, duration: 1.4 * d, onUpdate: () => { led.textContent = `${Math.round(temp.v)}°`; } }, 0.15)
+        .add(() => { if (!reduce && !fixed) { vib.play(); blink.play(); } }, 0.5);
     }
-
-    // Estado y textos
-    const dot = q('.ac-status-dot');
-    dot.classList.toggle('bg-amber-500/15', !fixed); dot.classList.toggle('text-amber-400', !fixed);
-    dot.classList.toggle('bg-sky-400/15', fixed); dot.classList.toggle('text-sky-300', fixed);
-    tl.to('.ac-status > *', { opacity: 0, y: -8, duration: 0.2, stagger: 0.04 }, 0)
-      .add(() => {
-        q('.ac-status-ico').textContent = fixed ? '❄' : '⚠';
-        q('.ac-status-title').textContent = fixed ? 'Resultado tras los servicios de EMA' : 'Equipo forzado y con fallas';
-        q('.ac-status-sub').textContent = fixed ? 'Así queda después de aplicar nuestros servicios: optimizado a 24°C' : 'Trabajando al límite en 16°C · Sin mantenimiento';
-      }, 0.22)
-      .to('.ac-status > *', { opacity: 1, y: 0, duration: 0.4, stagger: 0.05 }, 0.25);
-
-    // Chips
-    const out = fixed ? '.ac-chips-bad .ac-chip' : '.ac-chips-good .ac-chip';
-    const inn = fixed ? '.ac-chips-good .ac-chip' : '.ac-chips-bad .ac-chip';
-    tl.to(out, { autoAlpha: 0, y: 10, duration: 0.3, stagger: 0.04 }, 0.1)
-      .fromTo(inn, { autoAlpha: 0, y: 14, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: 'back.out(1.8)' }, 0.9);
-
-    // Métricas
-    section.querySelectorAll<HTMLElement>('.ac-bar').forEach((b) => {
-      tl.to(b, {
-        width: `${fixed ? b.dataset.w1 : b.dataset.w0}%`,
-        backgroundColor: fixed ? '#38bdf8' : '#fbbf24',
-        duration: 1.4 * d, ease: 'power3.out',
-      }, 0.8);
-    });
-    section.querySelectorAll<HTMLElement>('.ac-metric-val').forEach((v) => {
-      tl.add(() => {
-        v.textContent = (fixed ? v.dataset.good : v.dataset.bad) || '';
-        v.classList.toggle('text-amber-300', !fixed);
-        v.classList.toggle('text-sky-300', fixed);
-      }, 1);
-    });
   }
 
   const toggle = () => setState(!fixed);

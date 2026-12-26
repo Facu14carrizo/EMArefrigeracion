@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+---
+<section class="intro relative flex min-h-[78svh] flex-col items-center justify-center px-5 pt-28 pb-12 text-center sm:min-h-[68svh] sm:pt-32 sm:pb-14">
+  <div class="mx-auto max-w-2xl">
+    <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-ice/25 bg-ice/10 px-3.5 py-1.5 text-xs text-ice-2">
+      <span class="relative flex size-2">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-ice opacity-70"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-ice"></span>
+      </span>
+      Técnico en refrigeración · {site.city}
+    </div>
+
+    <h1 class="font-display text-4xl leading-[1.04] font-semibold tracking-tight sm:text-6xl">
+      Tu aire, funcionando <span class="text-gradient">como nuevo</span>.
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-lg text-base text-snow/65 sm:text-lg">
+      Instalación, mantenimiento y reparación con criterio técnico, herramientas profesionales y garantía sobre cada trabajo.
+    </p>
+
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href="#diferencia"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ice px-7 py-3.5 font-semibold text-ink shadow-[0_0_36px_-8px_rgb(56_189_248/.7)] transition hover:bg-ice-2 sm:w-auto"
+      >
+        Ver la diferencia <Icon name="chevron" class="size-4" strokeWidth={2.4} />
+      </a>
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-medium text-snow/85 transition hover:border-white/40 hover:text-snow sm:w-auto"
+      >
+        <Icon name="whatsapp" class="size-4" strokeWidth={2} /> Pedir presupuesto
+      </a>
+    </div>
+  </div>
+
+  <a
+    href="#diferencia"
+    class="mt-12 inline-flex flex-col items-center gap-2 text-[10px] tracking-[0.28em] text-snow/45 uppercase transition hover:text-ice-2"
+    aria-label="Deslizá para ver la animación del aire acondicionado"
+  >
+    Deslizá para ver el cambio
+    <span class="relative h-8 w-px overflow-hidden bg-white/15">
+      <span class="intro-cue absolute top-0 left-0 h-3 w-px bg-ice"></span>
+    </span>
+  </a>
+</section>
+
+<style>
+  @keyframes intro-drop {
+    0% { transform: translateY(-100%); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(300%); opacity: 0; }
+  }
+  .intro-cue {
+    animation: intro-drop 1.5s ease-in infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .intro-cue { animation: none; }
+  }
+</style>

@@ -44,24 +44,8 @@ import { navLinks, waLink } from '../data/site';
       >
         <Icon name="whatsapp" class="size-4" strokeWidth={2} /> Presupuesto
       </a>
-
-      <button id="nav-burger" type="button" class="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
-        <span class="relative block h-3 w-4">
-          <span class="burger-l1 absolute top-0 left-0 h-0.5 w-4 rounded bg-snow transition-transform duration-300"></span>
-          <span class="burger-l2 absolute bottom-0 left-0 h-0.5 w-4 rounded bg-snow transition-transform duration-300"></span>
-        </span>
-      </button>
     </div>
   </nav>
-
-  <div id="nav-menu" class="pointer-events-none mx-auto mt-2 max-w-6xl origin-top scale-95 rounded-2xl border border-white/10 bg-ink-2 p-3 opacity-0 backdrop-blur-xl transition-all duration-300 lg:hidden">
-    <ul class="grid">
-      {navLinks.map((l) => (
-        <li><a href={l.href} class="nav-menu-link block rounded-xl px-4 py-3 font-display text-lg text-snow/85 hover:bg-white/5">{l.label}</a></li>
-      ))}
-      <li class="mt-2"><a href={waLink()} target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl bg-ice px-4 py-3 font-semibold text-ink"><Icon name="whatsapp" class="size-4" strokeWidth={2} /> Pedir presupuesto</a></li>
-    </ul>
-  </div>
 </header>
 
 <script>
@@ -101,20 +85,6 @@ import { navLinks, waLink } from '../data/site';
     },
     onLeaveBack: () => { shown = true; gsap.to('#nav', { yPercent: 0, duration: 0.3 }); },
   });
-
-  // ---- Menú móvil ----
-  const burger = document.getElementById('nav-burger')!;
-  const menu = document.getElementById('nav-menu')!;
-  const setMenu = (open: boolean) => {
-    burger.setAttribute('aria-expanded', String(open));
-    menu.classList.toggle('opacity-0', !open);
-    menu.classList.toggle('scale-95', !open);
-    menu.classList.toggle('pointer-events-none', !open);
-    (burger.querySelector('.burger-l1') as HTMLElement).style.transform = open ? 'translateY(5px) rotate(45deg)' : '';
-    (burger.querySelector('.burger-l2') as HTMLElement).style.transform = open ? 'translateY(-5px) rotate(-45deg)' : '';
-  };
-  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
   // ---- Sincronización con el aire interactivo ----
   const btn = document.getElementById('nav-ac')!;
