@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { site, waLink, services, navLinks } from '../data/site';
+import { site, waLink, navLinks } from '../data/site';
 ---
 <section id="contacto" class="relative overflow-hidden pt-8 pb-16 sm:pb-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-5">
@@ -16,12 +16,12 @@ import { site, waLink, services, navLinks } from '../data/site';
           <p class="mt-4 max-w-md text-base text-snow/65 sm:mt-6 sm:text-lg">
             Escribinos por WhatsApp, mandanos fotos del equipo y te pasamos un presupuesto claro, sin vueltas.
           </p>
-          <div class="mt-6 flex flex-wrap gap-3 sm:mt-8">
-            <a href={waLink()} target="_blank" rel="noopener" class="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full bg-ice px-6 py-3.5 font-semibold text-ink transition hover:bg-ice-2 sm:flex-none sm:px-7 sm:py-4">
-              <Icon name="whatsapp" class="size-5" strokeWidth={2} /> WhatsApp
+          <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+            <a href={waLink()} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 rounded-full bg-ice px-6 py-3.5 font-semibold text-ink transition hover:bg-ice-2 sm:px-7 sm:py-4">
+              <Icon name="whatsapp" class="size-5" strokeWidth={2} /> Mensaje por WhatsApp
             </a>
-            <a href={`tel:${site.phoneTel}`} class="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full border border-white/15 px-6 py-3.5 font-medium whitespace-nowrap transition hover:border-white/40 sm:flex-none sm:px-7 sm:py-4">
-              <Icon name="phone" class="size-4" /> {site.phoneDisplay}
+            <a href={`tel:${site.phoneTel}`} class="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 px-6 py-3.5 font-medium transition hover:border-white/40 sm:px-7 sm:py-4">
+              <Icon name="phone" class="size-4" /> Llamar
             </a>
           </div>
         </div>
@@ -31,20 +31,8 @@ import { site, waLink, services, navLinks } from '../data/site';
           <label class="grid min-w-0 gap-1.5 text-sm text-snow/60">Nombre
             <input name="nombre" required autocomplete="name" class="w-full min-w-0 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Tu nombre" />
           </label>
-          <div class="grid min-w-0 gap-4 sm:grid-cols-2">
-            <label class="grid min-w-0 gap-1.5 text-sm text-snow/60">Zona / Barrio
-              <input name="zona" class="w-full min-w-0 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: General Pacheco" />
-            </label>
-            <label class="grid min-w-0 gap-1.5 text-sm text-snow/60">Servicio
-              <select name="servicio" class="w-full min-w-0 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice">
-                {services.map((s) => (
-                  <option class="bg-ink" disabled={s.comingSoon}>{s.comingSoon ? `${s.title} (Próximamente)` : s.title}</option>
-                ))}
-              </select>
-            </label>
-          </div>
           <label class="grid min-w-0 gap-1.5 text-sm text-snow/60">Contanos qué necesitás
-            <textarea name="mensaje" rows="3" class="w-full min-w-0 resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: el aire gotea y no enfría bien"></textarea>
+            <textarea name="mensaje" rows="3" required class="w-full min-w-0 resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: el aire gotea y no enfría bien"></textarea>
           </label>
           <button type="submit" class="mt-1 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#22c55e] px-6 py-3.5 font-semibold text-ink transition hover:bg-[#4ade80] sm:py-4">
             <Icon name="whatsapp" class="size-5" strokeWidth={2} /> Enviar por WhatsApp
@@ -160,9 +148,7 @@ import { site, waLink, services, navLinks } from '../data/site';
     e.preventDefault();
     const d = new FormData(form);
     const msg =
-      `Hola EMA Refrigeración! Soy ${d.get('nombre')}` +
-      (d.get('zona') ? ` de ${d.get('zona')}` : '') +
-      `.\nNecesito: ${d.get('servicio')}.` +
+      `Hola EMA Refrigeración! Soy ${d.get('nombre')}.` +
       (d.get('mensaje') ? `\n${d.get('mensaje')}` : '');
     window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });

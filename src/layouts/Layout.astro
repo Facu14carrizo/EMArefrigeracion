@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
 
 interface Props { title?: string; description?: string }
@@ -30,6 +31,30 @@ const {
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class="grain bg-ink font-body text-snow antialiased">
+    <!-- Mini pantalla de carga instantánea con el logo de EMA -->
+    <div id="splash" class="fixed inset-0 z-[100] flex items-center justify-center bg-ink transition-opacity duration-500 ease-out" aria-hidden="true">
+      <div class="splash-logo scale-95 opacity-0 transition-all duration-300 ease-out">
+        <Logo size="md" />
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var s = document.getElementById('splash');
+        if (!s) return;
+        var l = s.querySelector('.splash-logo');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          s.remove();
+          return;
+        }
+        requestAnimationFrame(function () {
+          if (l) { l.classList.remove('opacity-0', 'scale-95'); l.classList.add('opacity-100', 'scale-100'); }
+        });
+        setTimeout(function () {
+          s.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(function () { s.remove(); }, 500);
+        }, 600);
+      })();
+    </script>
     <div class="ambient" aria-hidden="true"></div>
     <slot />
 

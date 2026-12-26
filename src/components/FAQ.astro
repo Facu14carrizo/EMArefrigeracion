@@ -12,14 +12,25 @@ import { faqs } from '../data/site';
     </div>
     <div class="divide-y divide-white/10 border-y border-white/10">
       {faqs.map((f) => (
-        <div class="faq-item">
-          <button type="button" class="faq-q flex w-full items-center justify-between gap-6 py-6 text-left font-display text-lg font-medium transition hover:text-ice-2 sm:text-xl" aria-expanded="false">
-            {f.q}
-            <span class="faq-ico grid size-9 shrink-0 place-items-center rounded-full border border-white/15 transition-transform duration-500"><Icon name="chevron" class="size-4" /></span>
-          </button>
-          <div class="faq-a h-0 overflow-hidden">
-            <p class="pb-6 pr-12 text-snow/60">{f.a}</p>
-          </div>
+        <div class:list={['faq-item', f.comingSoon && 'select-none']}>
+          {f.comingSoon ? (
+            <div class="flex w-full cursor-not-allowed items-center justify-between gap-4 py-6 text-left font-display text-lg font-medium text-snow/45 sm:text-xl" aria-disabled="true">
+              <span>{f.q}</span>
+              <span class="shrink-0 rounded-full border border-ice/30 bg-ice/10 px-3 py-1 font-display text-[11px] font-semibold tracking-[0.14em] text-ice-2 uppercase">
+                Próximamente
+              </span>
+            </div>
+          ) : (
+            <>
+              <button type="button" class="faq-q flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left font-display text-lg font-medium transition hover:text-ice-2 sm:text-xl" aria-expanded="false">
+                {f.q}
+                <span class="faq-ico grid size-9 shrink-0 place-items-center rounded-full border border-white/15 transition-transform duration-500"><Icon name="chevron" class="size-4" /></span>
+              </button>
+              <div class="faq-a h-0 overflow-hidden">
+                <p class="pb-6 pr-12 text-snow/60">{f.a}</p>
+              </div>
+            </>
+          )}
         </div>
       ))}
     </div>
@@ -32,9 +43,10 @@ import { faqs } from '../data/site';
   gsap.registerPlugin(ScrollTrigger);
 
   document.querySelectorAll<HTMLElement>('.faq-item').forEach((item) => {
-    const btn = item.querySelector<HTMLButtonElement>('.faq-q')!;
-    const ans = item.querySelector<HTMLElement>('.faq-a')!;
-    const ico = item.querySelector<HTMLElement>('.faq-ico')!;
+    const btn = item.querySelector<HTMLButtonElement>('.faq-q');
+    const ans = item.querySelector<HTMLElement>('.faq-a');
+    const ico = item.querySelector<HTMLElement>('.faq-ico');
+    if (!btn || !ans || !ico) return;
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));

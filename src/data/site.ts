@@ -144,7 +144,7 @@ export const guarantees = [
 
 // ⚠️ Métricas de EJEMPLO: reemplazar por números reales.
 export const stats = [
-  { value: 300, prefix: '+', suffix: '', label: 'Equipos atendidos' },
+  { value: 20, prefix: '+', suffix: '', label: 'Equipos atendidos' },
   { value: 100, prefix: '', suffix: '%', label: 'Trabajos con garantía' },
   { value: 24, prefix: '', suffix: 'h', label: 'Tiempo de respuesta' },
   { value: 5, prefix: '', suffix: '★', label: 'Atención personalizada' },
@@ -184,7 +184,7 @@ export const reviews = [
   },
 ];
 
-export const faqs = [
+export const faqs: { q: string; a: string; comingSoon?: boolean }[] = [
   {
     q: '¿Cada cuánto conviene hacer el mantenimiento del aire?',
     a: 'Recomendamos un mantenimiento preventivo al menos una vez al año, idealmente antes de la temporada de calor. Si el equipo se usa mucho o está en un ambiente con polvo, cada 6 meses.',
@@ -204,6 +204,7 @@ export const faqs = [
   {
     q: '¿También reparan heladeras?',
     a: 'Sí. Hacemos revisión y diagnóstico de heladeras domésticas, y te pasamos el presupuesto según el diagnóstico y la reparación requerida.',
+    comingSoon: true,
   },
 ];
 
