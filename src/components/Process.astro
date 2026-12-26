@@ -3,7 +3,36 @@ import Icon from './Icon.astro';
 import { processSteps } from '../data/site';
 ---
 <section id="proceso" class="process relative">
-  <div class="process-pin relative flex min-h-[100svh] items-center overflow-hidden py-20">
+  <!-- Mobile: grilla 2x2 (sin pin) -->
+  <div class="mx-auto max-w-6xl px-5 py-16 md:hidden">
+    <p class="eyebrow mb-3">Cómo trabajamos</p>
+    <h2 class="font-display text-3xl leading-[1.06] font-semibold tracking-tight sm:text-4xl">
+      Una instalación no es solo <span class="text-gradient">colgar un equipo</span>.
+    </h2>
+    <p class="mt-3 text-sm text-snow/60">
+      Circuito frigorífico, conexiones, drenaje, aislación y puesta en marcha con respaldo técnico.
+    </p>
+
+    <div class="mt-8 grid grid-cols-2 gap-3">
+      {processSteps.map((s) => (
+        <article class="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-linear-to-b from-ink-3 to-ink-2 p-4 shadow-[0_18px_40px_-20px_rgb(0_0_0/.75)]">
+          <div class="flex items-center justify-between">
+            <span class="grid size-9 place-items-center rounded-xl bg-ice/10 text-ice">
+              <Icon name={s.icon} class="size-4.5" />
+            </span>
+            <span class="font-display text-xl font-semibold text-white/20">{s.n}</span>
+          </div>
+          <div>
+            <h3 class="font-display text-base leading-snug font-semibold tracking-tight">{s.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-snow/60">{s.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Desktop: mazo fijado con ScrollTrigger -->
+  <div class="process-pin relative hidden min-h-[100svh] items-center overflow-hidden py-20 md:flex">
     <div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-16">
       <div>
         <p class="eyebrow mb-4">Cómo trabajamos</p>
@@ -28,9 +57,9 @@ import { processSteps } from '../data/site';
         </div>
       </div>
 
-      <div class="relative h-[340px] overflow-hidden rounded-3xl sm:h-[380px]">
+      <div class="relative h-[380px] overflow-hidden rounded-3xl">
         {processSteps.map((s, i) => (
-          <article class="process-card absolute inset-0 border border-white/10 bg-linear-to-b from-ink-3 to-ink-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/.8)] flex flex-col justify-between rounded-3xl p-8 sm:p-10" style={`z-index:${i + 1}`}>
+          <article class="process-card absolute inset-0 flex flex-col justify-between rounded-3xl border border-white/10 bg-linear-to-b from-ink-3 to-ink-2 p-10 shadow-[0_30px_80px_-20px_rgb(0_0_0/.8)]" style={`z-index:${i + 1}`}>
             <div class="flex items-center justify-between">
               <span class="grid size-14 place-items-center rounded-2xl bg-ice/10 text-ice"><Icon name={s.icon} class="size-7" /></span>
               <span class="font-display text-6xl font-semibold text-white/5">{s.n}</span>
@@ -51,12 +80,15 @@ import { processSteps } from '../data/site';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   gsap.registerPlugin(ScrollTrigger);
 
-  const cards = gsap.utils.toArray<HTMLElement>('.process-card');
-  const n = cards.length;
-  const cur = document.querySelector<HTMLElement>('.process-cur')!;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mm = gsap.matchMedia();
 
-  gsap.context(() => {
+  mm.add('(min-width: 768px)', () => {
+    const cards = gsap.utils.toArray<HTMLElement>('.process-card');
+    const n = cards.length;
+    const cur = document.querySelector<HTMLElement>('.process-cur');
+    if (!cards.length || !cur) return;
+
     gsap.set(cards.slice(1), { yPercent: 105, rotate: 3 });
 
     const tl = gsap.timeline({
@@ -80,5 +112,5 @@ import { processSteps } from '../data/site';
         .to(cards[i - 1], { scale: 0.88, opacity: 0, yPercent: -8, filter: 'blur(6px)', duration: 1 }, at)
         .to('.process-nums', { yPercent: -(100 / n) * i, duration: 1 }, at);
     });
-  }, '.process');
+  });
 </script>

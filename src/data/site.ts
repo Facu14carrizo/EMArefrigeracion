@@ -10,7 +10,8 @@ export const site = {
   kicker: 'Instalación · Mantenimiento · Reparación',
   description:
     'Instalación, mantenimiento y reparación de aires acondicionados y diagnóstico de heladeras. Técnico capacitado, herramientas profesionales y garantía sobre cada trabajo.',
-  city: 'Buenos Aires y AMBA', // zona de cobertura
+  city: 'Zona Norte · Pacheco, Tigre y alrededores', // zona de cobertura
+  zones: ['General Pacheco', 'Benavídez', 'Tigre', 'San Isidro', 'San Fernando', 'Las Tunas', 'Delfino'],
   phoneDisplay: '11 3075-0586',
   phoneTel: '+541130750586',
   whatsapp: '5491130750586', // formato internacional sin "+" ni espacios
@@ -151,18 +152,33 @@ export const stats = [
 export const reviews = [
   {
     name: 'Laura G.',
-    zone: 'Zona Oeste',
+    zone: 'General Pacheco',
     text: 'Me explicó todo lo que hacía. El aire volvió a enfriar como nuevo y dejó todo limpio. Súper recomendable.',
   },
   {
     name: 'Martín R.',
-    zone: 'CABA',
+    zone: 'Benavídez',
     text: 'Instalación prolija, con vacío y prueba de funcionamiento. Se nota que sabe. Puntual y responsable.',
   },
   {
     name: 'Carolina P.',
-    zone: 'Zona Sur',
+    zone: 'Tigre',
     text: 'Tenía goteo y olor feo. Hizo el mantenimiento completo y quedó perfecto. Ya lo agendé para el año que viene.',
+  },
+  {
+    name: 'Diego M.',
+    zone: 'San Isidro',
+    text: 'Me arregló un split que en otro lado me querían cambiar. En dos horas quedó tirando aire frío y silencioso.',
+  },
+  {
+    name: 'Sofía L.',
+    zone: 'San Fernando',
+    text: 'Muy buena atención y trato claro desde el primer mensaje. Cumplió con el horario y el presupuesto acordado.',
+  },
+  {
+    name: 'Nicolás V.',
+    zone: 'Las Tunas · Delfino',
+    text: 'Vino por una heladera que no enfriaba y además hizo la limpieza del aire. Excelente predisposición y garantía.',
   },
 ];
 

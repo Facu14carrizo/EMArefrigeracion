@@ -1,11 +1,11 @@
 ---
 import Icon from './Icon.astro';
-import { guarantees, stats, reviews } from '../data/site';
+import { guarantees, stats, reviews, site } from '../data/site';
 ---
 <section id="garantia" class="relative py-20 sm:py-24">
   <div class="mx-auto max-w-6xl px-5">
     <!-- Métricas -->
-    <div class="stats mb-24 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
+    <div class="stats mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:mb-24 lg:grid-cols-4">
       {stats.map((s) => (
         <div class="bg-ink-2 p-7 sm:p-9">
           <p class="font-display text-5xl font-semibold tracking-tight text-snow sm:text-6xl">
@@ -37,23 +37,86 @@ import { guarantees, stats, reviews } from '../data/site';
       </ul>
     </div>
 
-    <!-- Reseñas -->
-    <div class="mt-24 grid gap-4 md:grid-cols-3">
-      {reviews.map((r, i) => (
-        <figure class="glass rounded-3xl p-7" data-reveal data-delay={String(i * 0.1)}>
-          <div class="mb-4 flex gap-1 text-ice">
-            {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="size-4 fill-current" />)}
-          </div>
-          <blockquote class="text-snow/80">“{r.text}”</blockquote>
-          <figcaption class="mt-6 flex items-center gap-3">
-            <span class="grid size-10 place-items-center rounded-full bg-linear-to-br from-ice to-sky-700 font-display font-semibold text-ink">{r.name[0]}</span>
-            <span><span class="block text-sm font-semibold">{r.name}</span><span class="text-xs text-snow/45">{r.zone}</span></span>
-          </figcaption>
-        </figure>
-      ))}
+    <!-- Reseñas en carrusel deslizable -->
+    <div class="mt-20 sm:mt-24">
+      <div class="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow mb-3">Opiniones de clientes</p>
+          <h3 class="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+            Clientes en <span class="text-gradient">Zona Norte</span>.
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="rev-prev"
+            type="button"
+            aria-label="Opinión anterior"
+            class="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-snow transition hover:border-ice/50 hover:text-ice-2"
+          >
+            <Icon name="arrow" class="size-4 rotate-180" />
+          </button>
+          <button
+            id="rev-next"
+            type="button"
+            aria-label="Siguiente opinión"
+            class="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/5 text-snow transition hover:border-ice/50 hover:text-ice-2"
+          >
+            <Icon name="arrow" class="size-4" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="rev-track"
+        class="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2"
+        aria-label="Opiniones de clientes"
+      >
+        {reviews.map((r) => (
+          <figure class="rev-card glass flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-3xl p-7 sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]">
+            <div>
+              <div class="mb-4 flex gap-1 text-ice">
+                {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="size-4 fill-current" />)}
+              </div>
+              <blockquote class="text-snow/80">“{r.text}”</blockquote>
+            </div>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="grid size-10 shrink-0 place-items-center rounded-full bg-linear-to-br from-ice to-sky-700 font-display font-semibold text-ink">{r.name[0]}</span>
+              <span>
+                <span class="block text-sm font-semibold">{r.name}</span>
+                <span class="flex items-center gap-1 text-xs text-snow/50"><Icon name="pin" class="size-3 text-ice" />{r.zone}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div id="rev-dots" class="mt-5 flex justify-center gap-2" aria-label="Indicadores de opiniones">
+        {reviews.map((r, i) => (
+          <button
+            type="button"
+            class="rev-dot h-2 w-2 cursor-pointer rounded-full bg-white/20 transition-all duration-300"
+            data-idx={i}
+            aria-label={`Ver opinión de ${r.name}`}
+          ></button>
+        ))}
+      </div>
+
+      <!-- Zonas de cobertura -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs text-snow/55">
+        <span class="mr-1 font-medium text-snow/70">Zonas de cobertura:</span>
+        {site.zones.map((z) => (
+          <span class="rounded-full border border-white/10 bg-white/[.04] px-3 py-1">{z}</span>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .rev-dot[data-active="true"] { width: 1.5rem; background-color: #38bdf8; }
+</style>
 
 <script>
   import { gsap } from 'gsap';
@@ -83,4 +146,37 @@ import { guarantees, stats, reviews } from '../data/site';
       c.style.setProperty('--my', `${e.clientY - r.top}px`);
     }),
   );
+
+  // Carrusel de reseñas
+  const track = document.getElementById('rev-track') as HTMLElement;
+  const cards = Array.from(track.querySelectorAll<HTMLElement>('.rev-card'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.rev-dot'));
+  const prev = document.getElementById('rev-prev')!;
+  const next = document.getElementById('rev-next')!;
+
+  const setActive = (i: number) => {
+    dots.forEach((d, idx) => d.setAttribute('data-active', String(idx === i)));
+  };
+  setActive(0);
+
+  const stepSize = () => (cards[0]?.offsetWidth || 320) + 16;
+
+  prev.addEventListener('click', () => {
+    track.scrollBy({ left: -stepSize(), behavior: 'smooth' });
+  });
+  next.addEventListener('click', () => {
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+    if (atEnd) track.scrollTo({ left: 0, behavior: 'smooth' });
+    else track.scrollBy({ left: stepSize(), behavior: 'smooth' });
+  });
+  dots.forEach((d) =>
+    d.addEventListener('click', () => {
+      const i = Number(d.dataset.idx);
+      track.scrollTo({ left: i * stepSize(), behavior: 'smooth' });
+    }),
+  );
+  track.addEventListener('scroll', () => {
+    const idx = Math.round(track.scrollLeft / stepSize());
+    setActive(Math.min(cards.length - 1, Math.max(0, idx)));
+  }, { passive: true });
 </script>
