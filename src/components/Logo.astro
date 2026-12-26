@@ -1,0 +1,27 @@
+---
+// Logo de EMA Refrigeración en vector (nítido y sin fondo negro).
+// El JPG original queda en /public/img/logo-dark.jpg para redes / OG.
+interface Props { class?: string; size?: 'sm' | 'md' }
+const { class: cls = '', size = 'sm' } = Astro.props;
+const big = size === 'md';
+---
+<span class={`inline-flex items-center gap-2 select-none ${cls}`} role="img" aria-label="EMA Refrigeración">
+  <svg viewBox="0 0 100 100" class={big ? 'size-11' : 'size-9'} fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" aria-hidden="true">
+    {[0, 60, 120].map((r) => (
+      <g transform={`rotate(${r} 50 50)`}>
+        <path d="M50 6v88" />
+        <path d="M38 15l12 10 12-10M38 85l12-10 12 10" />
+      </g>
+    ))}
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span class={`relative font-display font-bold italic tracking-tight text-snow ${big ? 'text-4xl' : 'text-[1.7rem]'}`}>
+      ema
+      <svg class="absolute -top-1.5 -left-1 h-2.5 w-[115%]" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 9C30 0 70 -1 98 5" stroke="#38BDF8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      </svg>
+    </span>
+    <span class={`font-display font-semibold tracking-[0.2em] text-snow/90 ${big ? 'text-[11px]' : 'text-[8.5px]'}`}>REFRIGERACIÓN</span>
+    <span class="mt-1 h-px w-full bg-linear-to-r from-snow/80 via-snow/80 to-ice"></span>
+  </span>
+</span>

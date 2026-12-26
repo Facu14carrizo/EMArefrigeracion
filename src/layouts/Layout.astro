@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const {
+  title = `${site.name} | Instalación, mantenimiento y reparación de aire acondicionado`,
+  description = site.description,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070B14" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/flyer-2.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class="grain bg-ink font-body text-snow antialiased">
+    <div class="ambient" aria-hidden="true"></div>
+    <slot />
+
+    <script>
+      import Lenis from 'lenis';
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let lenis: Lenis | null = null;
+      if (!reduce) {
+        lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis?.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+      (window as any).__lenis = lenis;
+
+      // Scroll suave para anclas internas
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
+        if (!a) return;
+        const id = a.getAttribute('href')!;
+        const target = id === '#top' ? document.body : document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        if (lenis) lenis.scrollTo(target as HTMLElement, { offset: -80 });
+        else (target as HTMLElement).scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Reveal genérico: [data-reveal]
+      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: reduce ? 0 : 40 },
+          {
+            opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+            delay: Number(el.dataset.delay || 0),
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          },
+        );
+      });
+
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    </script>
+  </body>
+</html>

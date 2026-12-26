@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import { brands, services } from '../data/site';
+---
+<!-- Marquee de marcas -->
+<section class="relative border-y border-white/5 py-8" aria-label="Marcas con las que trabajamos">
+  <p class="mb-5 text-center text-[11px] tracking-[0.3em] text-snow/40 uppercase">Trabajamos con todas las marcas</p>
+  <div class="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+    <div class="marquee-track flex w-max gap-14">
+      {[...brands, ...brands].map((b) => (
+        <span class="font-display text-2xl font-semibold tracking-tight whitespace-nowrap text-snow/25 sm:text-3xl">{b}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Servicios: Bento -->
+<section id="servicios" class="relative py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="mb-14 max-w-2xl">
+      <p class="eyebrow mb-4" data-reveal>Nuestros servicios</p>
+      <h2 class="font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl" data-reveal>
+        Soluciones profesionales para tu <span class="text-gradient">climatización</span>.
+      </h2>
+    </div>
+
+    <div class="bento grid gap-4 md:grid-cols-5">
+      {services.map((s, i) => (
+        <article
+          class:list={[
+            'bento-card spot glass group relative overflow-hidden rounded-3xl p-7 sm:p-8',
+            (i === 0 || i === 3) ? 'md:col-span-3' : 'md:col-span-2',
+          ]}
+        >
+          <div class="mb-8 flex items-start justify-between">
+            <span class="grid size-12 place-items-center rounded-2xl border border-ice/20 bg-ice/10 text-ice transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+              <Icon name={s.icon} class="size-6" />
+            </span>
+            <span class="font-display text-sm text-snow/25">0{i + 1}</span>
+          </div>
+          <h3 class="font-display text-2xl font-semibold tracking-tight">{s.title}</h3>
+          <p class="mt-2 text-snow/55">{s.lead}</p>
+          <ul class:list={['mt-6 grid gap-2.5 text-sm text-snow/75', s.size === 'lg' && 'sm:grid-cols-2']}>
+            {s.items.map((it) => (
+              <li class="flex items-start gap-2.5"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-ice" strokeWidth={2.2} />{it}</li>
+            ))}
+          </ul>
+          <div class="pointer-events-none absolute -right-16 -bottom-16 size-48 rounded-full bg-ice/10 blur-3xl transition-opacity duration-500 group-hover:opacity-100 opacity-40"></div>
+        </article>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-snow/40" data-reveal>* Los trabajos se evalúan previamente de acuerdo con su complejidad y características técnicas.</p>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const cards = gsap.utils.toArray<HTMLElement>('.bento-card');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.from(cards, {
+      y: 70, opacity: 0, scale: 0.96, duration: 1.1, ease: 'expo.out', stagger: 0.12,
+      scrollTrigger: { trigger: '.bento', start: 'top 82%', once: true },
+    });
+  }
+  // Spotlight que sigue el cursor
+  cards.forEach((c) =>
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }),
+  );
+</script>

@@ -1,0 +1,160 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { navLinks, waLink } from '../data/site';
+---
+<header id="nav" class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+  <nav
+    class="nav-inner mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-white/0 px-3 py-3 transition-all duration-500 sm:px-5"
+    aria-label="Principal"
+  >
+    <a href="#top" class="shrink-0" aria-label="Inicio">
+      <Logo class="nav-logo origin-left transition-transform duration-500" />
+    </a>
+
+    <ul class="hidden items-center gap-7 text-sm text-snow/70 lg:flex">
+      {navLinks.map((l) => (
+        <li><a href={l.href} class="transition hover:text-snow">{l.label}</a></li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <!-- Micro-indicador sincronizado con el aire interactivo -->
+      <button
+        id="nav-ac"
+        type="button"
+        data-fixed="false"
+        class="group flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1.5 pr-3 pl-1.5 text-xs font-medium transition hover:border-white/25"
+        aria-label="Estado del aire acondicionado: ver la diferencia"
+      >
+        <span class="nav-ac-dot relative grid size-6 place-items-center rounded-full bg-amber-500/20 text-amber-400 transition-colors duration-500">
+          <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path class="nav-ac-flow" d="M4 9h11a3 3 0 1 0-3-3M4 15h14a3 3 0 1 1-3 3" />
+          </svg>
+        </span>
+        <span class="nav-ac-temp font-display tabular-nums text-amber-300 transition-colors duration-500">29°C</span>
+        <span class="nav-ac-icon hidden text-[11px] text-snow/50 sm:inline">⚠ Falla</span>
+      </button>
+
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener"
+        class="hidden items-center gap-2 rounded-full bg-ice px-4 py-2 text-sm font-semibold text-ink transition hover:bg-ice-2 sm:flex"
+      >
+        <Icon name="whatsapp" class="size-4" strokeWidth={2} /> Presupuesto
+      </a>
+
+      <button id="nav-burger" type="button" class="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+        <span class="relative block h-3 w-4">
+          <span class="burger-l1 absolute top-0 left-0 h-0.5 w-4 rounded bg-snow transition-transform duration-300"></span>
+          <span class="burger-l2 absolute bottom-0 left-0 h-0.5 w-4 rounded bg-snow transition-transform duration-300"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="nav-menu" class="pointer-events-none mx-auto mt-2 max-w-6xl origin-top scale-95 rounded-2xl border border-white/10 bg-ink-2 p-3 opacity-0 backdrop-blur-xl transition-all duration-300 lg:hidden">
+    <ul class="grid">
+      {navLinks.map((l) => (
+        <li><a href={l.href} class="nav-menu-link block rounded-xl px-4 py-3 font-display text-lg text-snow/85 hover:bg-white/5">{l.label}</a></li>
+      ))}
+      <li class="mt-2"><a href={waLink()} target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl bg-ice px-4 py-3 font-semibold text-ink"><Icon name="whatsapp" class="size-4" strokeWidth={2} /> Pedir presupuesto</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const inner = document.querySelector<HTMLElement>('.nav-inner')!;
+  const logo = document.querySelector<HTMLElement>('.nav-logo')!;
+
+  ScrollTrigger.create({
+    start: 60,
+    end: 'max',
+    onToggle: (self) => {
+      const on = self.isActive;
+      inner.classList.toggle('bg-ink/60', on);
+      inner.classList.toggle('backdrop-blur-xl', on);
+      inner.classList.toggle('border-white/10', on);
+      inner.classList.toggle('shadow-2xl', on);
+      inner.classList.toggle('py-2', on);
+      inner.classList.toggle('py-3', !on);
+      logo.style.transform = on ? 'scale(.86)' : '';
+    },
+  });
+
+  // Esconde la nav al bajar rápido y la muestra al subir
+  let shown = true;
+  ScrollTrigger.create({
+    start: 400,
+    end: 'max',
+    onUpdate: (self) => {
+      const show = self.direction === -1;
+      if (show !== shown) {
+        shown = show;
+        gsap.to('#nav', { yPercent: show ? 0 : -130, duration: 0.45, ease: 'power3.out' });
+      }
+    },
+    onLeaveBack: () => { shown = true; gsap.to('#nav', { yPercent: 0, duration: 0.3 }); },
+  });
+
+  // ---- Menú móvil ----
+  const burger = document.getElementById('nav-burger')!;
+  const menu = document.getElementById('nav-menu')!;
+  const setMenu = (open: boolean) => {
+    burger.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('opacity-0', !open);
+    menu.classList.toggle('scale-95', !open);
+    menu.classList.toggle('pointer-events-none', !open);
+    (burger.querySelector('.burger-l1') as HTMLElement).style.transform = open ? 'translateY(5px) rotate(45deg)' : '';
+    (burger.querySelector('.burger-l2') as HTMLElement).style.transform = open ? 'translateY(-5px) rotate(-45deg)' : '';
+  };
+  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  // ---- Sincronización con el aire interactivo ----
+  const btn = document.getElementById('nav-ac')!;
+  const dot = btn.querySelector<HTMLElement>('.nav-ac-dot')!;
+  const temp = btn.querySelector<HTMLElement>('.nav-ac-temp')!;
+  const icon = btn.querySelector<HTMLElement>('.nav-ac-icon')!;
+  const flow = btn.querySelector<SVGPathElement>('.nav-ac-flow')!;
+  const t = { v: 29 };
+
+  gsap.set(flow, { strokeDasharray: '4 3' });
+  const flowAnim = gsap.to(flow, { strokeDashoffset: -14, duration: 1.4, ease: 'none', repeat: -1 });
+  flowAnim.timeScale(0.35);
+
+  window.addEventListener('ac:state', (e) => {
+    const fixed = (e as CustomEvent<{ fixed: boolean }>).detail.fixed;
+    btn.dataset.fixed = String(fixed);
+    dot.className = dot.className
+      .replace(/bg-\S+\/20 text-\S+/, fixed ? 'bg-sky-400/20 text-sky-300' : 'bg-amber-500/20 text-amber-400');
+    temp.classList.toggle('text-amber-300', !fixed);
+    temp.classList.toggle('text-sky-300', fixed);
+    icon.textContent = fixed ? '❄ Perfecto' : '⚠ Falla';
+    gsap.to(flowAnim, { timeScale: fixed ? 1.6 : 0.35, duration: 0.8 });
+    gsap.to(t, {
+      v: fixed ? 18 : 29, duration: 2.2, ease: 'power2.inOut',
+      onUpdate: () => { temp.textContent = `${Math.round(t.v)}°C`; },
+    });
+    gsap.fromTo(btn, { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1 });
+  });
+
+  btn.addEventListener('click', () => {
+    const section = document.getElementById('diferencia');
+    if (!section) return;
+    const r = section.getBoundingClientRect();
+    const visible = r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4;
+    if (visible) {
+      window.dispatchEvent(new CustomEvent('ac:toggle'));
+    } else {
+      const lenis = (window as any).__lenis;
+      if (lenis) lenis.scrollTo(section, { offset: -40 });
+      else section.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>

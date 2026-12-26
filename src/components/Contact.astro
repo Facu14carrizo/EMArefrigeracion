@@ -1,0 +1,117 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site, waLink, services, navLinks } from '../data/site';
+---
+<section id="contacto" class="relative overflow-hidden pt-8 pb-20 sm:pb-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="cta-card relative overflow-hidden rounded-[2.5rem] border border-ice/20 bg-linear-to-br from-sky-500/20 via-ink-2 to-ink-2 p-8 sm:p-14">
+      <div class="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-ice/20 blur-[120px]"></div>
+      <div class="relative grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="eyebrow mb-4">Hablemos</p>
+          <h2 class="cta-title font-display text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
+            ¿Tu aire no<br />enfría como antes?
+          </h2>
+          <p class="mt-6 max-w-md text-lg text-snow/65">
+            Escribinos por WhatsApp, mandanos fotos del equipo y te pasamos un presupuesto claro, sin vueltas.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={waLink()} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 rounded-full bg-ice px-7 py-4 font-semibold text-ink transition hover:bg-ice-2">
+              <Icon name="whatsapp" class="size-5" strokeWidth={2} /> WhatsApp
+            </a>
+            <a href={`tel:${site.phoneTel}`} class="inline-flex items-center gap-2.5 rounded-full border border-white/15 px-7 py-4 font-medium transition hover:border-white/40">
+              <Icon name="phone" class="size-4" /> {site.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        <form id="wa-form" class="glass grid gap-4 rounded-3xl p-6 sm:p-8">
+          <p class="font-display text-xl font-semibold">Pedí tu presupuesto en 30 segundos</p>
+          <label class="grid gap-1.5 text-sm text-snow/60">Nombre
+            <input name="nombre" required autocomplete="name" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Tu nombre" />
+          </label>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="grid gap-1.5 text-sm text-snow/60">Zona / Barrio
+              <input name="zona" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: Morón" />
+            </label>
+            <label class="grid gap-1.5 text-sm text-snow/60">Servicio
+              <select name="servicio" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice">
+                {services.map((s) => <option class="bg-ink">{s.title}</option>)}
+              </select>
+            </label>
+          </div>
+          <label class="grid gap-1.5 text-sm text-snow/60">Contanos qué necesitás
+            <textarea name="mensaje" rows="3" class="resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: el aire gotea y no enfría bien"></textarea>
+          </label>
+          <button type="submit" class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#22c55e] px-6 py-4 font-semibold text-ink transition hover:bg-[#4ade80]">
+            <Icon name="whatsapp" class="size-5" strokeWidth={2} /> Enviar por WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/5 py-14">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.3fr_1fr_1fr]">
+    <div>
+      <Logo size="md" />
+      <p class="mt-4 max-w-xs text-sm text-snow/50">{site.tagline} Instalación, mantenimiento y reparación de aire acondicionado y heladeras.</p>
+    </div>
+    <div>
+      <p class="mb-4 text-xs tracking-widest text-snow/40 uppercase">Secciones</p>
+      <ul class="grid gap-2 text-sm text-snow/70">
+        {navLinks.map((l) => <li><a href={l.href} class="hover:text-ice-2">{l.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="mb-4 text-xs tracking-widest text-snow/40 uppercase">Contacto</p>
+      <ul class="grid gap-3 text-sm text-snow/70">
+        <li class="flex items-center gap-2"><Icon name="phone" class="size-4 text-ice" /><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></li>
+        <li class="flex items-center gap-2"><Icon name="whatsapp" class="size-4 text-ice" /><a href={waLink()} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li class="flex items-center gap-2"><Icon name="pin" class="size-4 text-ice" />{site.city}</li>
+        <li class="flex items-center gap-2"><Icon name="clock" class="size-4 text-ice" />{site.hours}</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mx-auto mt-12 max-w-6xl px-5 text-xs text-snow/30">© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Botón flotante WhatsApp -->
+<a
+  href={waLink()}
+  target="_blank"
+  rel="noopener"
+  aria-label="Escribir por WhatsApp"
+  class="wa-float pulse-ring fixed right-5 bottom-5 z-50 grid size-14 place-items-center rounded-full bg-[#22c55e] text-ink shadow-[0_10px_30px_-5px_rgb(34_197_94/.6)] transition-transform hover:scale-110"
+>
+  <Icon name="whatsapp" class="size-7" strokeWidth={2} />
+</a>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { site } from '../data/site';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const form = document.getElementById('wa-form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const msg =
+      `Hola EMA Refrigeración! Soy ${d.get('nombre')}` +
+      (d.get('zona') ? ` de ${d.get('zona')}` : '') +
+      `.\nNecesito: ${d.get('servicio')}.` +
+      (d.get('mensaje') ? `\n${d.get('mensaje')}` : '');
+    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.from('.cta-card', {
+      scale: 0.92, opacity: 0, y: 60, duration: 1.2, ease: 'expo.out',
+      scrollTrigger: { trigger: '.cta-card', start: 'top 85%', once: true },
+    });
+    gsap.from('.wa-float', { scale: 0, duration: 0.8, ease: 'back.out(2)', delay: 2 });
+  }
+</script>

@@ -1,0 +1,148 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+const line1 = 'Tu confort,';
+const line2 = 'nuestra prioridad.';
+---
+<section id="top" class="hero relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-16">
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.15fr_.85fr]">
+    <div>
+      <div class="hero-badge mb-6 inline-flex items-center gap-2 rounded-full border border-ice/25 bg-ice/10 px-3 py-1.5 text-xs text-ice-2">
+        <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-ice opacity-70"></span><span class="relative inline-flex size-2 rounded-full bg-ice"></span></span>
+        Técnico en refrigeración · Atención en {site.city}
+      </div>
+
+      <h1 class="hero-title font-display text-[13vw] leading-[0.95] font-semibold tracking-tight sm:text-7xl lg:text-[5.6rem]">
+        <span class="line-mask">{line1.split(' ').map((w) => <span class="word mr-[0.22em]">{w}</span>)}</span>
+        <span class="line-mask">{line2.split(' ').map((w) => <span class="word text-gradient mr-[0.22em]">{w}</span>)}</span>
+      </h1>
+
+      <p class="hero-sub mt-6 max-w-xl text-base text-snow/65 sm:text-lg">
+        <span class="font-display tracking-[0.2em] text-ice-2 uppercase text-xs block mb-3">{site.kicker}</span>
+        Instalación, mantenimiento y reparación de aire acondicionado con formación técnica, herramientas profesionales
+        y garantía sobre cada trabajo.
+      </p>
+
+      <div class="hero-ctas mt-9 flex flex-wrap items-center gap-3">
+        <a href={waLink()} target="_blank" rel="noopener" class="magnetic group relative inline-flex items-center gap-2.5 rounded-full bg-ice px-7 py-4 font-semibold text-ink shadow-[0_0_40px_-8px_rgb(56_189_248/.7)] transition-colors hover:bg-ice-2">
+          <Icon name="whatsapp" class="size-5" strokeWidth={2} />
+          <span>Pedir presupuesto</span>
+        </a>
+        <a href="#diferencia" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-4 text-sm font-medium text-snow/85 transition hover:border-white/40 hover:text-snow">
+          Ver la diferencia <Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+
+      <div class="hero-meta mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-snow/50">
+        <span class="flex items-center gap-2"><Icon name="check" class="size-4 text-ice" /> Trabajo profesional</span>
+        <span class="flex items-center gap-2"><Icon name="check" class="size-4 text-ice" /> Atención personalizada</span>
+        <span class="flex items-center gap-2"><Icon name="check" class="size-4 text-ice" /> Garantía escrita</span>
+      </div>
+    </div>
+
+    <!-- Visual: copo de nieve orbital con parallax -->
+    <div class="hero-visual relative mx-auto aspect-square w-full max-w-[340px] lg:max-w-[460px]" aria-hidden="true">
+      <div class="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgb(56_189_248/.28),transparent_62%)] blur-2xl"></div>
+      <div class="orbit absolute inset-[6%] rounded-full border border-white/10"></div>
+      <div class="orbit absolute inset-[20%] rounded-full border border-dashed border-ice/25"></div>
+      <div class="orbit absolute inset-[34%] rounded-full border border-white/10"></div>
+
+      <svg class="flake absolute inset-[24%] drop-shadow-[0_0_30px_rgb(56_189_248/.65)]" viewBox="0 0 100 100" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round">
+        <g>
+          {[0, 60, 120].map((r) => (
+            <g transform={`rotate(${r} 50 50)`}>
+              <path d="M50 6v88" />
+              <path d="M38 14l12 10 12-10M38 86l12-10 12 10" />
+              <path d="M42 30l8 6 8-6M42 70l8-6 8 6" stroke-width="4.5" />
+            </g>
+          ))}
+        </g>
+      </svg>
+
+      <div class="chip absolute top-[8%] left-[2%] glass rounded-2xl px-4 py-3" data-depth="1.4">
+        <p class="text-[10px] tracking-widest text-snow/50 uppercase">Temp. salida</p>
+        <p class="font-display text-2xl font-semibold text-ice-2">18°C</p>
+      </div>
+      <div class="chip absolute top-[44%] -right-[2%] glass flex items-center gap-2 rounded-2xl px-4 py-3" data-depth="2">
+        <span class="grid size-8 place-items-center rounded-xl bg-ice/15 text-ice"><Icon name="gauge" class="size-4" /></span>
+        <div><p class="text-xs font-semibold">Vacío correcto</p><p class="text-[11px] text-snow/50">Circuito verificado</p></div>
+      </div>
+      <div class="chip absolute bottom-[6%] left-[10%] glass flex items-center gap-2 rounded-2xl px-4 py-3" data-depth="1">
+        <span class="grid size-8 place-items-center rounded-xl bg-emerald-400/15 text-emerald-300"><Icon name="shield" class="size-4" /></span>
+        <div><p class="text-xs font-semibold">Con garantía</p><p class="text-[11px] text-snow/50">Sobre cada trabajo</p></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#diferencia" class="scroll-cue absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] tracking-[0.3em] text-snow/40 uppercase sm:flex">
+    Scroll
+    <span class="relative h-10 w-px overflow-hidden bg-white/10"><span class="cue-dot absolute top-0 left-0 h-3 w-px bg-ice"></span></span>
+  </a>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+
+  gsap.context(() => {
+    if (reduce) return;
+
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    tl.from('.hero-badge', { y: 20, opacity: 0, duration: 0.8 })
+      .from('.hero-title .word', { yPercent: 115, rotate: 4, duration: 1.3, stagger: 0.07 }, '<0.1')
+      .from('.hero-sub', { y: 24, opacity: 0, duration: 1 }, '<0.5')
+      .from('.hero-ctas > *', { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, '<0.15')
+      .from('.hero-meta > *', { opacity: 0, duration: 0.8, stagger: 0.08 }, '<0.2')
+      .from('.flake', { scale: 0.4, rotate: -120, opacity: 0, duration: 1.8 }, 0.2)
+      .from('.orbit', { scale: 0.6, opacity: 0, duration: 1.6, stagger: 0.12 }, 0.3)
+      .from('.chip', { scale: 0.7, opacity: 0, duration: 1, stagger: 0.15, ease: 'back.out(1.6)' }, 0.9);
+
+    gsap.to('.flake', { rotate: 360, duration: 60, ease: 'none', repeat: -1 });
+    gsap.to('.orbit:nth-child(3)', { rotate: -360, duration: 40, ease: 'none', repeat: -1 });
+    gsap.to('.cue-dot', { y: 40, duration: 1.4, ease: 'power2.in', repeat: -1 });
+
+    // Parallax con el scroll
+    gsap.to('.hero-visual', {
+      yPercent: 22, scale: 0.92, ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+    gsap.to('.hero-title', {
+      yPercent: -18, opacity: 0.2, ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+
+    // Parallax con el mouse (solo puntero fino)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const chips = gsap.utils.toArray<HTMLElement>('.chip');
+      const setters = chips.map((c) => ({
+        x: gsap.quickTo(c, 'x', { duration: 0.8, ease: 'power3' }),
+        y: gsap.quickTo(c, 'y', { duration: 0.8, ease: 'power3' }),
+        d: Number(c.dataset.depth || 1),
+      }));
+      const fx = gsap.quickTo('.flake', 'x', { duration: 1.2, ease: 'power3' });
+      const fy = gsap.quickTo('.flake', 'y', { duration: 1.2, ease: 'power3' });
+      hero.addEventListener('pointermove', (e) => {
+        const nx = e.clientX / window.innerWidth - 0.5;
+        const ny = e.clientY / window.innerHeight - 0.5;
+        setters.forEach((s) => { s.x(nx * 30 * s.d); s.y(ny * 30 * s.d); });
+        fx(nx * -14); fy(ny * -14);
+      });
+
+      // Botón magnético
+      document.querySelectorAll<HTMLElement>('.magnetic').forEach((m) => {
+        const mx = gsap.quickTo(m, 'x', { duration: 0.5, ease: 'power3' });
+        const my = gsap.quickTo(m, 'y', { duration: 0.5, ease: 'power3' });
+        m.addEventListener('pointermove', (e) => {
+          const r = m.getBoundingClientRect();
+          mx((e.clientX - r.left - r.width / 2) * 0.3);
+          my((e.clientY - r.top - r.height / 2) * 0.4);
+        });
+        m.addEventListener('pointerleave', () => { mx(0); my(0); });
+      });
+    }
+  }, hero);
+</script>

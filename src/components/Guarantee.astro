@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+import { guarantees, stats, reviews } from '../data/site';
+---
+<section id="garantia" class="relative py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <!-- Métricas -->
+    <div class="stats mb-24 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
+      {stats.map((s) => (
+        <div class="bg-ink-2 p-7 sm:p-9">
+          <p class="font-display text-5xl font-semibold tracking-tight text-snow sm:text-6xl">
+            <span class="text-ice">{s.prefix}</span><span class="stat-num tabular-nums" data-to={s.value}>0</span><span class="text-ice">{s.suffix}</span>
+          </p>
+          <p class="mt-2 text-sm text-snow/50">{s.label}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+      <div>
+        <p class="eyebrow mb-4" data-reveal>Garantía y respaldo</p>
+        <h2 class="font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl" data-reveal>
+          Un trabajo profesional tiene que tener <span class="text-gradient">respaldo</span>.
+        </h2>
+        <p class="mt-5 text-snow/55" data-reveal>
+          Cada trabajo merece atención, responsabilidad y dedicación. Buscamos soluciones eficientes, trato personalizado y
+          resultados que generen confianza.
+        </p>
+      </div>
+      <ul class="guar-list grid gap-3">
+        {guarantees.map((g) => (
+          <li class="spot glass flex items-center gap-4 rounded-2xl px-5 py-4">
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-ice/10 text-ice"><Icon name={g.icon} class="size-5" /></span>
+            <span class="text-snow/85">{g.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Reseñas -->
+    <div class="mt-24 grid gap-4 md:grid-cols-3">
+      {reviews.map((r, i) => (
+        <figure class="glass rounded-3xl p-7" data-reveal data-delay={String(i * 0.1)}>
+          <div class="mb-4 flex gap-1 text-ice">
+            {[0, 1, 2, 3, 4].map(() => <Icon name="star" class="size-4 fill-current" />)}
+          </div>
+          <blockquote class="text-snow/80">“{r.text}”</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3">
+            <span class="grid size-10 place-items-center rounded-full bg-linear-to-br from-ice to-sky-700 font-display font-semibold text-ink">{r.name[0]}</span>
+            <span><span class="block text-sm font-semibold">{r.name}</span><span class="text-xs text-snow/45">{r.zone}</span></span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll<HTMLElement>('.stat-num').forEach((el) => {
+    const to = Number(el.dataset.to);
+    const o = { v: 0 };
+    gsap.to(o, {
+      v: to, duration: 2.2, ease: 'power3.out',
+      scrollTrigger: { trigger: '.stats', start: 'top 85%', once: true },
+      onUpdate: () => { el.textContent = String(Math.round(o.v)); },
+      onComplete: () => { el.textContent = String(to); },
+    });
+  });
+
+  gsap.from('.guar-list li', {
+    x: 40, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out',
+    scrollTrigger: { trigger: '.guar-list', start: 'top 85%', once: true },
+  });
+
+  document.querySelectorAll<HTMLElement>('.guar-list .spot').forEach((c) =>
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }),
+  );
+</script>

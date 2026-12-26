@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { risks } from '../data/site';
+---
+<!-- Texto gigante reactivo al scroll -->
+<section class="bigtext relative overflow-hidden py-12 sm:py-16" aria-label="Frío real, sin sorpresas">
+  <div class="bt-row bt-1 font-display text-[18vw] leading-[0.9] font-bold tracking-tighter whitespace-nowrap sm:text-[13vw]">
+    FRÍO REAL <span class="text-ice">❄</span> FRÍO REAL <span class="text-ice">❄</span> FRÍO REAL
+  </div>
+  <div class="bt-row bt-2 font-display text-[18vw] leading-[0.9] font-bold tracking-tighter whitespace-nowrap text-transparent [-webkit-text-stroke:1.5px_rgb(125_211_252/.55)] sm:text-[13vw]">
+    SIN SORPRESAS · SIN SORPRESAS · SIN SORPRESAS
+  </div>
+</section>
+
+<!-- ¿Por qué un técnico capacitado? -->
+<section class="relative py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="mb-14 grid gap-6 md:grid-cols-2 md:items-end">
+      <div>
+        <p class="eyebrow mb-4" data-reveal>¿Por qué un técnico capacitado?</p>
+        <h2 class="font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl" data-reveal>
+          No todas las instalaciones ofrecen las <span class="text-gradient">mismas garantías</span>.
+        </h2>
+      </div>
+      <p class="text-snow/55 md:pb-2" data-reveal>
+        Trabajar con un técnico capacitado reduce riesgos, respeta los procedimientos técnicos y permite una instalación
+        conforme a las especificaciones del fabricante.
+      </p>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="rounded-3xl border border-rose-500/15 bg-rose-500/[.04] p-7 sm:p-9" data-reveal>
+        <p class="mb-6 flex items-center gap-2 font-display text-lg font-semibold text-rose-300">
+          <Icon name="x" class="size-5" strokeWidth={2.4} /> Sin formación técnica
+        </p>
+        <ul class="risk-list grid gap-3 sm:grid-cols-2">
+          {risks.map((r) => (
+            <li class="flex items-center gap-3 rounded-2xl border border-white/5 bg-black/20 px-4 py-3 text-sm text-snow/70">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-rose-500/15 text-rose-300"><Icon name="x" class="size-3.5" strokeWidth={2.6} /></span>{r}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="relative overflow-hidden rounded-3xl border border-ice/20 bg-ice/[.05] p-7 sm:p-9" data-reveal data-delay="0.1">
+        <p class="mb-6 flex items-center gap-2 font-display text-lg font-semibold text-ice-2">
+          <Icon name="check" class="size-5" strokeWidth={2.4} /> Con EMA Refrigeración
+        </p>
+        <ul class="grid gap-4 text-snow/80">
+          <li class="flex gap-3"><Icon name="award" class="size-5 shrink-0 text-ice" /> Formación técnica en refrigeración y capacitación específica.</li>
+          <li class="flex gap-3"><Icon name="gauge" class="size-5 shrink-0 text-ice" /> Herramientas de refrigeración e instrumentos de medición profesionales.</li>
+          <li class="flex gap-3"><Icon name="droplet" class="size-5 shrink-0 text-ice" /> Vacío, conexiones, drenaje y aislación según procedimiento.</li>
+          <li class="flex gap-3"><Icon name="file" class="size-5 shrink-0 text-ice" /> Certificación o firma técnica cuando se cumplen los requisitos de la marca.</li>
+        </ul>
+        <div class="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-ice/15 blur-3xl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.context(() => {
+      const st = { trigger: '.bigtext', start: 'top bottom', end: 'bottom top', scrub: 0.6 };
+      gsap.fromTo('.bt-1', { xPercent: 0 }, { xPercent: -28, ease: 'none', scrollTrigger: st });
+      gsap.fromTo('.bt-2', { xPercent: -30 }, { xPercent: 0, ease: 'none', scrollTrigger: { ...st } });
+
+      // Inclinación según la velocidad del scroll
+      const skew = gsap.quickTo('.bt-row', 'skewX', { duration: 0.5, ease: 'power3' });
+      ScrollTrigger.create({
+        trigger: '.bigtext', start: 'top bottom', end: 'bottom top',
+        onUpdate: (self) => skew(gsap.utils.clamp(-12, 12, self.getVelocity() / -250)),
+        onLeave: () => skew(0), onLeaveBack: () => skew(0),
+      });
+
+      gsap.from('.risk-list li', {
+        x: -30, opacity: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out',
+        scrollTrigger: { trigger: '.risk-list', start: 'top 85%', once: true },
+      });
+    });
+  }
+</script>

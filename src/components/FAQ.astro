@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { faqs } from '../data/site';
+---
+<section id="faq" class="relative py-20 sm:py-24">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[.8fr_1.2fr]">
+    <div>
+      <p class="eyebrow mb-4" data-reveal>Preguntas frecuentes</p>
+      <h2 class="font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl" data-reveal>
+        Lo que más nos <span class="text-gradient">preguntan</span>.
+      </h2>
+    </div>
+    <div class="divide-y divide-white/10 border-y border-white/10">
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <button type="button" class="faq-q flex w-full items-center justify-between gap-6 py-6 text-left font-display text-lg font-medium transition hover:text-ice-2 sm:text-xl" aria-expanded="false">
+            {f.q}
+            <span class="faq-ico grid size-9 shrink-0 place-items-center rounded-full border border-white/15 transition-transform duration-500"><Icon name="chevron" class="size-4" /></span>
+          </button>
+          <div class="faq-a h-0 overflow-hidden">
+            <p class="pb-6 pr-12 text-snow/60">{f.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll<HTMLElement>('.faq-item').forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('.faq-q')!;
+    const ans = item.querySelector<HTMLElement>('.faq-a')!;
+    const ico = item.querySelector<HTMLElement>('.faq-ico')!;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      ico.style.transform = open ? '' : 'rotate(180deg)';
+      ico.classList.toggle('bg-ice', !open);
+      ico.classList.toggle('text-ink', !open);
+      gsap.to(ans, {
+        height: open ? 0 : 'auto', duration: 0.6, ease: 'power3.inOut',
+        onComplete: () => ScrollTrigger.refresh(),
+      });
+    });
+  });
+</script>
