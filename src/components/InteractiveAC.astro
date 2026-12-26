@@ -36,8 +36,8 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
             <span class="ac-status-ico font-display text-lg">⚠</span>
           </span>
           <div>
-            <p class="ac-status-title font-display text-lg font-semibold">Equipo con fallas</p>
-            <p class="ac-status-sub text-sm text-snow/50">Sin mantenimiento hace más de 2 años</p>
+            <p class="ac-status-title font-display text-lg font-semibold">Equipo forzado y con fallas</p>
+            <p class="ac-status-sub text-sm text-snow/50">Trabajando al límite en 16°C · Sin mantenimiento</p>
           </div>
         </div>
 
@@ -130,9 +130,9 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
               <g transform="translate(590 66)">
                 <rect width="104" height="50" rx="12" fill="#05080f" />
                 <rect x="1" y="1" width="102" height="48" rx="11" fill="none" stroke="#fff" stroke-opacity=".08" />
-                <text id="ac-led" x="50" y="35" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="28" fill="#f59e0b" style="font-variant-numeric: tabular-nums">29°</text>
+                <text id="ac-led" x="52" y="38" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="27" fill="#f59e0b" style="font-variant-numeric: tabular-nums">16°</text>
                 <circle id="ac-led-dot" cx="92" cy="11" r="3.2" fill="#f43f5e" />
-                <text id="ac-led-tag" x="10" y="14" font-family="Inter, sans-serif" font-size="7.5" font-weight="600" fill="#f43f5e" letter-spacing="1">FILTRO</text>
+                <text id="ac-led-tag" x="10" y="13" font-family="Inter, sans-serif" font-size="7" font-weight="700" fill="#f43f5e" letter-spacing="0.8">FORZADO</text>
               </g>
 
               <!-- Boca de salida -->
@@ -345,7 +345,9 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
 
   let swing: gsap.core.Tween | null = null;
   let louverSwing: gsap.core.Tween | null = null;
-  const temp = { v: 29 };
+  const temp = { v: 16 };
+  const ledTag = q<SVGTextElement>('#ac-led-tag');
+  const ledDot = q<SVGCircleElement>('#ac-led-dot');
 
   function setState(next: boolean) {
     fixed = next;
@@ -373,7 +375,12 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
         .fromTo('#ac-sweep', { x: -260, opacity: 1 }, { x: 1150, duration: 1.1 * d, ease: 'power2.inOut' }, 0.1)
         .fromTo('.ac-flash', { opacity: 0 }, { opacity: 1, duration: 0.25 * d, yoyo: true, repeat: 1, ease: 'power2.out' }, 0.35)
         .to('#ac-dirt, #ac-stains, #ac-louver-dirt', { opacity: 0, duration: 0.9 * d, stagger: 0.05 }, 0.3)
-        .to('#ac-led-dot, #ac-led-tag', { opacity: 0, duration: 0.3 }, 0.3)
+        .to('#ac-led-dot, #ac-led-tag', { opacity: 1, duration: 0.3 }, 0.4)
+        .add(() => {
+          ledTag.textContent = 'ÓPTIMO';
+          ledTag.setAttribute('fill', '#38bdf8');
+          ledDot.setAttribute('fill', '#38bdf8');
+        }, 0.4)
         .to(led, { fill: '#7dd3fc', duration: 0.8 * d }, 0.5)
         .to('#ac-ventglow', { opacity: 0.55, duration: 1.2 * d }, 0.6)
         .to('#ac-slats', { stroke: '#38bdf8', duration: 1 * d }, 0.6)
@@ -381,7 +388,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
         .to(flow, { h: 1, duration: 2.2 * d, ease: 'power2.inOut' }, 0.5)
         .to('.ac-glow-bad, .ac-haze', { opacity: 0, duration: 1.2 * d }, 0.3)
         .to('.ac-glow-good, .ac-mist', { opacity: 1, duration: 1.4 * d }, 0.5)
-        .to(temp, { v: 18, duration: 2.4 * d, ease: 'power2.inOut', onUpdate: () => { led.textContent = `${Math.round(temp.v)}°`; } }, 0.4)
+        .to(temp, { v: 24, duration: 2.4 * d, ease: 'power2.inOut', onUpdate: () => { led.textContent = `${Math.round(temp.v)}°`; } }, 0.4)
         .add(() => {
           if (reduce) return;
           // Aletas: barrido horizontal suave sincronizado con la dirección del flujo
@@ -401,11 +408,16 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
         .to('#ac-dirt', { opacity: 1, duration: 0.8 * d }, 0.1)
         .to('#ac-stains', { opacity: 0.5, duration: 0.8 * d }, 0.1)
         .to('#ac-louver-dirt', { opacity: 0.45, duration: 0.8 * d }, 0.1)
+        .add(() => {
+          ledTag.textContent = 'FORZADO';
+          ledTag.setAttribute('fill', '#f43f5e');
+          ledDot.setAttribute('fill', '#f43f5e');
+        }, 0.2)
         .to(led, { fill: '#f59e0b', duration: 0.6 * d }, 0.2)
         .to('#ac-ventglow', { opacity: 0, duration: 0.6 * d }, 0)
         .to('.ac-glow-bad, .ac-haze', { opacity: 1, duration: 1 * d }, 0)
         .to('.ac-glow-good, .ac-mist', { opacity: 0, duration: 0.8 * d }, 0)
-        .to(temp, { v: 29, duration: 1.6 * d, onUpdate: () => { led.textContent = `${Math.round(temp.v)}°`; } }, 0.2)
+        .to(temp, { v: 16, duration: 1.6 * d, onUpdate: () => { led.textContent = `${Math.round(temp.v)}°`; } }, 0.2)
         .add(() => { if (!reduce) vib.play(); blink.play(); }, 0.6);
     }
 
@@ -416,8 +428,8 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     tl.to('.ac-status > *', { opacity: 0, y: -8, duration: 0.2, stagger: 0.04 }, 0)
       .add(() => {
         q('.ac-status-ico').textContent = fixed ? '❄' : '⚠';
-        q('.ac-status-title').textContent = fixed ? 'Funcionando perfecto' : 'Equipo con fallas';
-        q('.ac-status-sub').textContent = fixed ? 'Mantenimiento completo por EMA Refrigeración' : 'Sin mantenimiento hace más de 2 años';
+        q('.ac-status-title').textContent = fixed ? 'Funcionando optimizado' : 'Equipo forzado y con fallas';
+        q('.ac-status-sub').textContent = fixed ? 'Aire optimizado a 24°C por EMA Refrigeración' : 'Trabajando al límite en 16°C · Sin mantenimiento';
       }, 0.22)
       .to('.ac-status > *', { opacity: 1, y: 0, duration: 0.4, stagger: 0.05 }, 0.25);
 
