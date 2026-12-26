@@ -296,7 +296,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
   function measure() {
     const sr = stage.getBoundingClientRect();
     const vr = svg.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, sr.width < 640 ? 1.5 : 2);
     W = sr.width; H = sr.height;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -334,9 +334,10 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = h > 0.5 ? 'lighter' : 'source-over';
 
-    // Emisión
+    // Emisión (límite más liviano en celular para no trabar equipos gama baja)
+    const maxParts = W < 640 ? 260 : 650;
     emitAcc += lerp(70, 320, h) * pulse * dt * scale;
-    while (emitAcc > 1 && parts.length < 900) { spawn(h); emitAcc--; }
+    while (emitAcc > 1 && parts.length < maxParts) { spawn(h); emitAcc--; }
 
     const avail = H - outY;
     const cr = lerp(214, 160, h), cg = lerp(168, 228, h), cb = lerp(92, 255, h);
@@ -384,9 +385,12 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
   function start() { if (!running) { running = true; gsap.ticker.add(frame); } }
   function stop() { if (running) { running = false; gsap.ticker.remove(frame); } }
 
+  let inView = false;
+  const syncTicker = () => (inView && !document.hidden ? start() : stop());
+  document.addEventListener('visibilitychange', syncTicker);
   measure();
   new ResizeObserver(() => { measure(); parts.length = 0; }).observe(stage);
-  new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '100px' }).observe(stage);
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; syncTicker(); }, { rootMargin: '100px' }).observe(stage);
   document.fonts?.ready.then(measure);
 
   // ---------- Animaciones de estado ----------
