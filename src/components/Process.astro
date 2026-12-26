@@ -4,7 +4,7 @@ import { processSteps } from '../data/site';
 ---
 <section id="proceso" class="process relative">
   <!-- Mobile: grilla 2x2 (sin pin) -->
-  <div class="mx-auto max-w-6xl px-5 py-16 md:hidden">
+  <div class="mx-auto max-w-6xl px-5 py-12 md:hidden">
     <p class="eyebrow mb-3">Cómo trabajamos</p>
     <h2 class="font-display text-3xl leading-[1.06] font-semibold tracking-tight sm:text-4xl">
       Una instalación no es solo <span class="text-gradient">colgar un equipo</span>.
@@ -96,7 +96,7 @@ import { processSteps } from '../data/site';
       scrollTrigger: {
         trigger: '.process-pin',
         start: 'top top',
-        end: `+=${n * (reduce ? 50 : 85)}%`,
+        end: `+=${n * (reduce ? 30 : 45)}%`,
         pin: true,
         scrub: 0.8,
         anticipatePin: 1,

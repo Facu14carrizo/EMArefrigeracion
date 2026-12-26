@@ -7,7 +7,7 @@ const bad = ['Flujo débil', 'Consumo alto', 'Mal olor', 'No enfría'];
 const good = ['100% frío', 'Aire limpio', 'Ahorro de energía', 'Silencioso'];
 const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
 ---
-<section id="diferencia" class="ac-section relative py-16 sm:py-24">
+<section id="diferencia" class="ac-section relative py-10 sm:py-16">
   <div class="mx-auto max-w-6xl px-5">
     <div class="mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
       <div class="max-w-2xl">
@@ -177,7 +177,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
           </div>
         </div>
 
-        <div class="ac-flash pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgb(224_247_255/.55),transparent_55%)] opacity-0"></div>
+        <div class="ac-flash pointer-events-none absolute top-[18%] left-1/2 h-[320px] w-[90%] max-w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgb(224_247_255/.5)_0%,rgb(56_189_248/.18)_35%,transparent_68%)] opacity-0 blur-2xl"></div>
 
         <!-- Síntomas / beneficios -->
         <div class="absolute inset-x-0 bottom-5 flex justify-center px-4">
@@ -431,6 +431,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     swing = null;
     louverSwing = null;
     gsap.killTweensOf([flow, temp, '#ac-sweep', '.ac-flash']);
+    gsap.set(['#ac-sweep', '.ac-flash'], { opacity: 0 });
 
     const d = reduce ? 0.01 : 1;
     const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
@@ -440,8 +441,18 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
       vib.pause();
       blink.pause();
       tl.to(unit, { x: 0, y: 0, rotation: 0, duration: 0.3 * d }, 0)
-        .fromTo('#ac-sweep', { x: -260, opacity: 1 }, { x: 1150, duration: 1.0 * d, ease: 'power2.inOut' }, 0.05)
-        .fromTo('.ac-flash', { opacity: 0 }, { opacity: 1, duration: 0.22 * d, yoyo: true, repeat: 1, ease: 'power2.out' }, 0.25)
+        .fromTo(
+          '#ac-sweep',
+          { x: -260, opacity: 0 },
+          { x: 1150, keyframes: [{ opacity: 0.9, duration: 0.2 * d }, { opacity: 0.9, duration: 0.55 * d }, { opacity: 0, duration: 0.25 * d }], duration: 1.0 * d, ease: 'power2.inOut' },
+          0.05,
+        )
+        .fromTo(
+          '.ac-flash',
+          { opacity: 0, scale: 0.75 },
+          { opacity: 0.9, scale: 1.15, duration: 0.35 * d, yoyo: true, repeat: 1, ease: 'power2.out', onComplete: () => gsap.set('.ac-flash', { opacity: 0, scale: 0.75 }) },
+          0.22,
+        )
         .to('#ac-dirt, #ac-stains, #ac-louver-dirt', { opacity: 0, duration: 0.75 * d, stagger: 0.04 }, 0.2)
         .to('#ac-led-dot, #ac-led-tag', { opacity: 1, duration: 0.25 }, 0.25)
         .add(() => {
