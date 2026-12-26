@@ -101,12 +101,21 @@ import { guarantees, stats, reviews, site } from '../data/site';
         ))}
       </div>
 
-      <!-- Zonas de cobertura -->
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs text-snow/55">
-        <span class="mr-1 font-medium text-snow/70">Zonas de cobertura:</span>
-        {site.zones.map((z) => (
-          <span class="rounded-full border border-white/10 bg-white/[.04] px-3 py-1">{z}</span>
-        ))}
+      <!-- Zonas de cobertura en marquee dinámico -->
+      <div class="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-white/[.02] py-4">
+        <p class="mb-3 text-center text-[11px] font-medium tracking-[0.26em] text-ice-2/80 uppercase">
+          Zonas de cobertura en Zona Norte
+        </p>
+        <div class="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+          <div class="zones-track flex w-max gap-3">
+            {[...site.zones, ...site.zones].map((z) => (
+              <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ice/20 bg-ice/[.07] px-4 py-1.5 text-xs font-medium whitespace-nowrap text-snow/85">
+                <Icon name="pin" class="size-3 text-ice" />
+                {z}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -116,6 +125,10 @@ import { guarantees, stats, reviews, site } from '../data/site';
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .rev-dot[data-active="true"] { width: 1.5rem; background-color: #38bdf8; }
+  @keyframes zones-scroll { to { transform: translateX(-50%); } }
+  .zones-track { animation: zones-scroll 26s linear infinite; will-change: transform; }
+  .group:hover .zones-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .zones-track { animation: none; } }
 </style>
 
 <script>

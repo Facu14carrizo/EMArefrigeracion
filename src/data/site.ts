@@ -11,7 +11,7 @@ export const site = {
   description:
     'Instalación, mantenimiento y reparación de aires acondicionados y diagnóstico de heladeras. Técnico capacitado, herramientas profesionales y garantía sobre cada trabajo.',
   city: 'Zona Norte · Pacheco, Tigre y alrededores', // zona de cobertura
-  zones: ['General Pacheco', 'Benavídez', 'Tigre', 'San Isidro', 'San Fernando', 'Las Tunas', 'Delfino'],
+  zones: ['General Pacheco', 'Benavídez', 'Tigre', 'San Isidro', 'San Fernando', 'Las Tunas', 'Delfino', 'El Talar', 'Ricardo Rojas', 'Los Troncos', 'Beccar'],
   phoneDisplay: '11 3075-0586',
   phoneTel: '+541130750586',
   whatsapp: '5491130750586', // formato internacional sin "+" ni espacios
@@ -180,7 +180,7 @@ export const reviews = [
   {
     name: 'Nicolás Vázquez',
     zone: 'Las Tunas · Delfino',
-    text: 'Vino por una heladera que no enfriaba y además hizo la limpieza del aire. Excelente predisposición y garantía.',
+    text: 'Me solucionó una pérdida en el aire y le hizo limpieza profunda. Quedó enfriando bárbaro y con garantía.',
   },
 ];
 
