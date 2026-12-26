@@ -42,6 +42,7 @@ export const services: {
   lead: string;
   items: string[];
   size: 'lg' | 'md';
+  comingSoon?: boolean;
 }[] = [
   {
     icon: 'snowflake',
@@ -93,6 +94,7 @@ export const services: {
       'Presupuesto según diagnóstico',
     ],
     size: 'lg',
+    comingSoon: true,
   },
 ];
 

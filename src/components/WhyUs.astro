@@ -3,12 +3,12 @@ import Icon from './Icon.astro';
 import { risks } from '../data/site';
 ---
 <!-- Texto gigante reactivo al scroll -->
-<section class="bigtext relative overflow-hidden py-12 sm:py-16" aria-label="Frío real, trabajo garantizado">
-  <div class="bt-row bt-1 font-display text-[18vw] leading-[0.9] font-bold tracking-tighter whitespace-nowrap sm:text-[13vw]">
-    FRÍO REAL <span class="text-ice">❄</span> FRÍO REAL <span class="text-ice">❄</span> FRÍO REAL
+<section class="bigtext relative overflow-hidden border-y border-white/10 bg-white/[.02] py-12 sm:py-16" aria-label="Frío real, trabajo garantizado">
+  <div class="bt-row bt-1 font-display text-[13vw] leading-[0.98] font-bold tracking-tight whitespace-nowrap text-snow sm:text-[8.5vw]">
+    FRÍO REAL <span class="text-ice">❄</span> FRÍO REAL <span class="text-ice">❄</span> FRÍO REAL <span class="text-ice">❄</span> FRÍO REAL
   </div>
-  <div class="bt-row bt-2 font-display text-[18vw] leading-[0.9] font-bold tracking-tighter whitespace-nowrap text-transparent [-webkit-text-stroke:1.5px_rgb(125_211_252/.55)] sm:text-[13vw]">
-    TRABAJO GARANTIZADO · TRABAJO GARANTIZADO · TRABAJO GARANTIZADO
+  <div class="bt-row bt-2 mt-2 font-display text-[11.5vw] leading-[0.98] font-bold tracking-tight whitespace-nowrap text-ice-2/90 sm:text-[7.5vw]">
+    TRABAJO GARANTIZADO <span class="text-snow/40">·</span> TRABAJO GARANTIZADO <span class="text-snow/40">·</span> TRABAJO GARANTIZADO
   </div>
 </section>
 
@@ -64,15 +64,15 @@ import { risks } from '../data/site';
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     gsap.context(() => {
-      const st = { trigger: '.bigtext', start: 'top bottom', end: 'bottom top', scrub: 0.6 };
-      gsap.fromTo('.bt-1', { xPercent: 0 }, { xPercent: -28, ease: 'none', scrollTrigger: st });
-      gsap.fromTo('.bt-2', { xPercent: -30 }, { xPercent: 0, ease: 'none', scrollTrigger: { ...st } });
+      const st = { trigger: '.bigtext', start: 'top bottom', end: 'bottom top', scrub: 0.35 };
+      gsap.fromTo('.bt-1', { xPercent: 8 }, { xPercent: -35, ease: 'none', scrollTrigger: st });
+      gsap.fromTo('.bt-2', { xPercent: -35 }, { xPercent: 8, ease: 'none', scrollTrigger: { ...st } });
 
       // Inclinación según la velocidad del scroll
-      const skew = gsap.quickTo('.bt-row', 'skewX', { duration: 0.5, ease: 'power3' });
+      const skew = gsap.quickTo('.bt-row', 'skewX', { duration: 0.35, ease: 'power3' });
       ScrollTrigger.create({
         trigger: '.bigtext', start: 'top bottom', end: 'bottom top',
-        onUpdate: (self) => skew(gsap.utils.clamp(-12, 12, self.getVelocity() / -250)),
+        onUpdate: (self) => skew(gsap.utils.clamp(-14, 14, self.getVelocity() / -180)),
         onLeave: () => skew(0), onLeaveBack: () => skew(0),
       });
 

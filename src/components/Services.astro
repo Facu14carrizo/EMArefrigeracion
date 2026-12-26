@@ -30,21 +30,35 @@ import { brands, services } from '../data/site';
           class:list={[
             'bento-card spot glass group relative overflow-hidden rounded-3xl p-7 sm:p-8',
             (i === 0 || i === 3) ? 'md:col-span-3' : 'md:col-span-2',
+            s.comingSoon && 'bg-white/[.02]',
           ]}
         >
-          <div class="mb-8 flex items-start justify-between">
-            <span class="grid size-12 place-items-center rounded-2xl border border-ice/20 bg-ice/10 text-ice transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
-              <Icon name={s.icon} class="size-6" />
-            </span>
-            <span class="font-display text-sm text-snow/25">0{i + 1}</span>
+          <div class:list={[s.comingSoon && 'opacity-35 grayscale-[30%] blur-[1px] select-none pointer-events-none']}>
+            <div class="mb-8 flex items-start justify-between">
+              <span class="grid size-12 place-items-center rounded-2xl border border-ice/20 bg-ice/10 text-ice transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+                <Icon name={s.icon} class="size-6" />
+              </span>
+              <span class="font-display text-sm text-snow/25">0{i + 1}</span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold tracking-tight">{s.title}</h3>
+            <p class="mt-2 text-snow/55">{s.lead}</p>
+            <ul class:list={['mt-6 grid gap-2.5 text-sm text-snow/75', s.size === 'lg' && 'sm:grid-cols-2']}>
+              {s.items.map((it) => (
+                <li class="flex items-start gap-2.5"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-ice" strokeWidth={2.2} />{it}</li>
+              ))}
+            </ul>
           </div>
-          <h3 class="font-display text-2xl font-semibold tracking-tight">{s.title}</h3>
-          <p class="mt-2 text-snow/55">{s.lead}</p>
-          <ul class:list={['mt-6 grid gap-2.5 text-sm text-snow/75', s.size === 'lg' && 'sm:grid-cols-2']}>
-            {s.items.map((it) => (
-              <li class="flex items-start gap-2.5"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-ice" strokeWidth={2.2} />{it}</li>
-            ))}
-          </ul>
+
+          {s.comingSoon && (
+            <div class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden">
+              <div class="w-[140%] -rotate-6 border-y border-ice/45 bg-ink/85 py-3.5 text-center shadow-[0_12px_40px_rgb(0_0_0/.75)] backdrop-blur-md">
+                <span class="font-display text-xl font-bold tracking-[0.28em] text-ice-2 uppercase sm:text-2xl">
+                  Próximamente
+                </span>
+              </div>
+            </div>
+          )}
+
           <div class="pointer-events-none absolute -right-16 -bottom-16 size-48 rounded-full bg-ice/10 blur-3xl transition-opacity duration-500 group-hover:opacity-100 opacity-40"></div>
         </article>
       ))}

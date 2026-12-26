@@ -33,11 +33,13 @@ import { site, waLink, services, navLinks } from '../data/site';
           </label>
           <div class="grid gap-4 sm:grid-cols-2">
             <label class="grid gap-1.5 text-sm text-snow/60">Zona / Barrio
-              <input name="zona" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: Morón" />
+              <input name="zona" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: General Pacheco" />
             </label>
             <label class="grid gap-1.5 text-sm text-snow/60">Servicio
               <select name="servicio" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice">
-                {services.map((s) => <option class="bg-ink">{s.title}</option>)}
+                {services.map((s) => (
+                  <option class="bg-ink" disabled={s.comingSoon}>{s.comingSoon ? `${s.title} (Próximamente)` : s.title}</option>
+                ))}
               </select>
             </label>
           </div>
@@ -53,29 +55,47 @@ import { site, waLink, services, navLinks } from '../data/site';
   </div>
 </section>
 
-<footer class="border-t border-white/5 py-14">
-  <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.3fr_1fr_1fr]">
-    <div>
+<footer class="site-footer relative overflow-hidden border-t border-white/10 py-14">
+  <!-- Línea de brillo animada arriba -->
+  <div class="footer-glow pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-ice to-transparent opacity-70"></div>
+  <div class="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[70vw] -translate-x-1/2 rounded-full bg-ice/10 blur-[110px]"></div>
+
+  <div class="relative mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.3fr_1fr_1fr]">
+    <div class="footer-col">
       <Logo size="md" />
       <p class="mt-4 max-w-xs text-sm text-snow/50">{site.tagline} Instalación, mantenimiento y reparación de aire acondicionado y heladeras.</p>
     </div>
-    <div>
+    <div class="footer-col">
       <p class="mb-4 text-xs tracking-widest text-snow/40 uppercase">Secciones</p>
       <ul class="grid gap-2 text-sm text-snow/70">
-        {navLinks.map((l) => <li><a href={l.href} class="hover:text-ice-2">{l.label}</a></li>)}
+        {navLinks.map((l) => <li><a href={l.href} class="transition hover:text-ice-2">{l.label}</a></li>)}
       </ul>
     </div>
-    <div>
+    <div class="footer-col">
       <p class="mb-4 text-xs tracking-widest text-snow/40 uppercase">Contacto</p>
       <ul class="grid gap-3 text-sm text-snow/70">
-        <li class="flex items-center gap-2"><Icon name="phone" class="size-4 text-ice" /><a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a></li>
-        <li class="flex items-center gap-2"><Icon name="whatsapp" class="size-4 text-ice" /><a href={waLink()} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li class="flex items-center gap-2"><Icon name="phone" class="size-4 text-ice" /><a href={`tel:${site.phoneTel}`} class="transition hover:text-ice-2">{site.phoneDisplay}</a></li>
+        <li class="flex items-center gap-2"><Icon name="whatsapp" class="size-4 text-ice" /><a href={waLink()} target="_blank" rel="noopener" class="transition hover:text-ice-2">WhatsApp</a></li>
         <li class="flex items-center gap-2"><Icon name="pin" class="size-4 text-ice" />{site.city}</li>
         <li class="flex items-center gap-2"><Icon name="clock" class="size-4 text-ice" />{site.hours}</li>
       </ul>
     </div>
   </div>
-  <p class="mx-auto mt-12 max-w-6xl px-5 text-xs text-snow/30">© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
+
+  <div class="footer-bottom relative mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-white/5 px-5 pt-6 text-xs text-snow/40 sm:flex-row">
+    <p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
+    <p>
+      Desarrollado por{' '}
+      <a
+        href="https://waveframe.com.ar"
+        target="_blank"
+        rel="noopener"
+        class="font-display font-semibold tracking-wide text-ice-2 transition hover:text-snow"
+      >
+        Waveframe
+      </a>
+    </p>
+  </div>
 </footer>
 
 <!-- Botón flotante WhatsApp -->
@@ -111,6 +131,18 @@ import { site, waLink, services, navLinks } from '../data/site';
     gsap.from('.cta-card', {
       scale: 0.92, opacity: 0, y: 60, duration: 1.2, ease: 'expo.out',
       scrollTrigger: { trigger: '.cta-card', start: 'top 85%', once: true },
+    });
+    gsap.from('.footer-col', {
+      y: 28, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.site-footer', start: 'top 90%', once: true },
+    });
+    gsap.from('.footer-bottom', {
+      y: 16, opacity: 0, duration: 0.7, delay: 0.25, ease: 'power3.out',
+      scrollTrigger: { trigger: '.site-footer', start: 'top 90%', once: true },
+    });
+    gsap.fromTo('.footer-glow', { scaleX: 0.2, opacity: 0.2 }, {
+      scaleX: 1, opacity: 0.9, duration: 1.2, ease: 'power2.out',
+      scrollTrigger: { trigger: '.site-footer', start: 'top 92%', once: true },
     });
     gsap.from('.wa-float', { scale: 0, duration: 0.8, ease: 'back.out(2)', delay: 2 });
   }
