@@ -136,9 +136,9 @@ import { navLinks, waLink } from '../data/site';
     temp.classList.toggle('text-amber-300', !fixed);
     temp.classList.toggle('text-sky-300', fixed);
     icon.textContent = fixed ? '❄ Óptimo' : '⚠ Forzado';
-    gsap.to(flowAnim, { timeScale: fixed ? 1.6 : 0.35, duration: 0.8 });
+    gsap.to(flowAnim, { timeScale: fixed ? 1.6 : 0.35, duration: 0.8, overwrite: true });
     gsap.to(t, {
-      v: fixed ? 24 : 16, duration: 2.2, ease: 'power2.inOut',
+      v: fixed ? 24 : 16, duration: 2.2, ease: 'power2.inOut', overwrite: true,
       onUpdate: () => { temp.textContent = `${Math.round(t.v)}°C`; },
     });
     gsap.fromTo(btn, { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1 });

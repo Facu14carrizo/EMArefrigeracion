@@ -54,12 +54,18 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
             <span class="ac-lbl-bad pointer-events-none relative z-10 flex items-center justify-center gap-1.5 py-3 text-ink">⚠ Fallando</span>
             <span class="ac-lbl-good pointer-events-none relative z-10 flex items-center justify-center gap-1.5 py-3 text-snow/60">❄ Solucionado</span>
           </button>
-          <p class="ac-hint text-xs text-snow/50">👆 Tocá para solucionarlo</p>
+          <p class="ac-hint text-xs text-snow/50">👆 Tocá el botón o el aire para solucionarlo</p>
         </div>
       </div>
 
       <!-- Escenario -->
-      <div class="ac-stage relative z-0 h-[420px] sm:h-[520px]">
+      <div
+        id="ac-stage"
+        class="ac-stage relative z-0 h-[420px] cursor-pointer touch-manipulation select-none sm:h-[520px]"
+        role="button"
+        tabindex="0"
+        aria-label="Tocar el aire acondicionado para cambiar entre fallando y solucionado"
+      >
         <div class="ac-haze pointer-events-none absolute inset-x-[10%] top-[18%] bottom-0 rounded-[50%] bg-[radial-gradient(ellipse_at_top,rgb(217_164_80/.18),transparent_65%)] blur-2xl"></div>
         <div class="ac-mist pointer-events-none absolute inset-x-[5%] top-[18%] bottom-0 rounded-[50%] opacity-0 bg-[radial-gradient(ellipse_at_top,rgb(125_211_252/.28),transparent_68%)] blur-2xl"></div>
         <canvas class="ac-canvas absolute inset-0 h-full w-full"></canvas>
@@ -343,6 +349,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
   // Aleta trabada (semi cerrada)
   gsap.set('#ac-louver', { y: -10, scaleY: 0.85, svgOrigin: '380 198' });
 
+  let activeTl: gsap.core.Timeline | null = null;
   let swing: gsap.core.Tween | null = null;
   let louverSwing: gsap.core.Tween | null = null;
   const temp = { v: 16 };
@@ -350,11 +357,20 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
   const ledDot = q<SVGCircleElement>('#ac-led-dot');
 
   function setState(next: boolean) {
+    // Cancela cualquier animación anterior para que nunca se peleen ni se traben
+    activeTl?.kill();
+    swing?.kill();
+    louverSwing?.kill();
+    swing = null;
+    louverSwing = null;
+    gsap.killTweensOf([flow, temp, '#ac-sweep', '.ac-flash', '.ac-knob', '.ac-status > *, .ac-chips-bad .ac-chip, .ac-chips-good .ac-chip']);
+
     fixed = next;
     sw.setAttribute('aria-checked', String(fixed));
     window.dispatchEvent(new CustomEvent('ac:state', { detail: { fixed } }));
     const d = reduce ? 0.01 : 1;
     const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
+    activeTl = tl;
 
     // Switch
     tl.to('.ac-knob', {
@@ -366,7 +382,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     q('.ac-lbl-bad').classList.toggle('text-snow/60', fixed);
     q('.ac-lbl-good').classList.toggle('text-ink', fixed);
     q('.ac-lbl-good').classList.toggle('text-snow/60', !fixed);
-    q('.ac-hint').textContent = fixed ? '↺ Tocá para volver a ver cómo fallaba' : '👆 Tocá para solucionarlo';
+    q('.ac-hint').textContent = fixed ? '↺ Tocá el botón o el aire para volver a ver cómo fallaba' : '👆 Tocá el botón o el aire para solucionarlo';
 
     if (fixed) {
       vib.pause();
@@ -400,7 +416,6 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
           louverSwing = gsap.to('#ac-louver', { y: 9, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
         }, 1.4);
     } else {
-      swing?.kill(); louverSwing?.kill();
       tl.to('#ac-slats', { skewX: 0, stroke: '#2a3a58', svgOrigin: '380 170', duration: 0.6 * d }, 0)
         .to(flow, { tilt: 0.08, duration: 0.6 * d }, 0)
         .to(flow, { h: 0, duration: 1.4 * d }, 0)
@@ -456,8 +471,13 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     });
   }
 
-  sw.addEventListener('click', () => setState(!fixed));
-  window.addEventListener('ac:toggle', () => setState(!fixed));
+  const toggle = () => setState(!fixed);
+  sw.addEventListener('click', toggle);
+  stage.addEventListener('click', toggle);
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+  window.addEventListener('ac:toggle', toggle);
 
   // Invita a tocar el botón solo en pantallas con puntero fino (evita bloquear taps en móvil)
   if (!reduce && window.matchMedia('(pointer: fine)').matches) {
