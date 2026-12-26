@@ -48,23 +48,23 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
             role="switch"
             aria-checked="false"
             aria-label="Cambiar entre equipo fallando y equipo solucionado"
-            class="ac-switch relative z-20 grid w-full max-w-[340px] cursor-pointer touch-manipulation select-none grid-cols-2 rounded-full border border-white/15 bg-black/40 p-1.5 text-sm font-semibold shadow-[inset_0_2px_10px_rgb(0_0_0/.5)] sm:w-[340px]"
+            class="ac-switch relative z-20 grid w-full max-w-[340px] cursor-pointer touch-pan-y select-none grid-cols-2 rounded-full border border-white/15 bg-black/40 p-1.5 text-sm font-semibold shadow-[inset_0_2px_10px_rgb(0_0_0/.5)] sm:w-[340px]"
           >
             <span class="ac-knob pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-linear-to-b from-amber-400 to-orange-500 shadow-[0_6px_24px_-4px_rgb(245_158_11/.7)]"></span>
             <span class="ac-lbl-bad pointer-events-none relative z-10 flex items-center justify-center gap-1.5 py-3 text-ink">⚠ Fallando</span>
             <span class="ac-lbl-good pointer-events-none relative z-10 flex items-center justify-center gap-1.5 py-3 text-snow/60">❄ Solucionado</span>
           </button>
-          <p class="ac-hint text-xs text-snow/50">👆 Tocá el botón o el aire para solucionarlo</p>
+          <p class="ac-hint text-xs text-snow/50">👆 Tocá o deslizá para solucionarlo</p>
         </div>
       </div>
 
       <!-- Escenario -->
       <div
         id="ac-stage"
-        class="ac-stage relative z-0 h-[420px] cursor-pointer touch-manipulation select-none sm:h-[520px]"
+        class="ac-stage relative z-0 h-[420px] cursor-pointer touch-pan-y select-none sm:h-[520px]"
         role="button"
         tabindex="0"
-        aria-label="Tocar el aire acondicionado para cambiar entre fallando y solucionado"
+        aria-label="Tocar o deslizar el aire acondicionado para cambiar entre fallando y solucionado"
       >
         <div class="ac-haze pointer-events-none absolute inset-x-[10%] top-[18%] bottom-0 rounded-[50%] bg-[radial-gradient(ellipse_at_top,rgb(217_164_80/.18),transparent_65%)] blur-2xl"></div>
         <div class="ac-mist pointer-events-none absolute inset-x-[5%] top-[18%] bottom-0 rounded-[50%] opacity-0 bg-[radial-gradient(ellipse_at_top,rgb(125_211_252/.28),transparent_68%)] blur-2xl"></div>
@@ -415,7 +415,7 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     // 1. Actualización síncrona de UI (100% confiable, nunca se traba)
     card.dataset.state = fixed ? 'fixed' : 'broken';
     sw.setAttribute('aria-checked', String(fixed));
-    q('.ac-hint').textContent = fixed ? '↺ Tocá el botón o el aire para volver a ver cómo fallaba' : '👆 Tocá el botón o el aire para solucionarlo';
+    q('.ac-hint').textContent = fixed ? '↺ Tocá o deslizá para ver cómo fallaba' : '👆 Tocá o deslizá para solucionarlo';
     q('.ac-status-ico').textContent = fixed ? '❄' : '⚠';
     q('.ac-status-title').textContent = fixed ? 'Resultado tras los servicios de EMA' : 'Equipo forzado y con fallas';
     q('.ac-status-sub').textContent = fixed ? 'Así queda después de aplicar nuestros servicios: optimizado a 24°C' : 'Trabajando al límite en 16°C · Sin mantenimiento';
@@ -495,12 +495,82 @@ const slats = Array.from({ length: 38 }, (_, i) => 84 + i * 16);
     }
   }
 
+  const knob = q<HTMLElement>('.ac-knob');
   const toggle = () => setState(!fixed);
-  sw.addEventListener('click', toggle);
-  stage.addEventListener('click', toggle);
+
+  // Tap o deslizamiento fluido sobre el switch (la perilla sigue al dedo)
+  let swDrag = { active: false, pointerId: -1, startX: 0, startY: 0, lastDx: 0, moved: false };
+  sw.addEventListener('pointerdown', (e) => {
+    swDrag = { active: true, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, lastDx: 0, moved: false };
+    sw.setPointerCapture?.(e.pointerId);
+  });
+  sw.addEventListener('pointermove', (e) => {
+    if (!swDrag.active || e.pointerId !== swDrag.pointerId) return;
+    const dx = e.clientX - swDrag.startX;
+    const dy = e.clientY - swDrag.startY;
+    if (!swDrag.moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+      swDrag.active = false;
+      return; // deja scrollear la página normalmente
+    }
+    if (Math.abs(dx) > 6) {
+      swDrag.moved = true;
+      swDrag.lastDx = dx;
+      const maxMove = knob.offsetWidth || sw.offsetWidth / 2;
+      const base = fixed ? maxMove : 0;
+      const nextX = Math.max(0, Math.min(maxMove, base + dx));
+      knob.style.transition = 'none';
+      knob.style.transform = `translateX(${nextX}px)`;
+    }
+  });
+  const endSwDrag = (e: PointerEvent) => {
+    if (!swDrag.active || e.pointerId !== swDrag.pointerId) return;
+    const { moved, lastDx } = swDrag;
+    swDrag.active = false;
+    knob.style.transition = '';
+    knob.style.transform = '';
+    if (moved && Math.abs(lastDx) > 22) {
+      setState(lastDx > 0);
+    } else {
+      toggle();
+    }
+  };
+  sw.addEventListener('pointerup', endSwDrag);
+  sw.addEventListener('pointercancel', () => {
+    swDrag.active = false;
+    knob.style.transition = '';
+    knob.style.transform = '';
+  });
+  sw.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+
+  // Tap o deslizamiento horizontal sobre el aire acondicionado (móvil súper cómodo)
+  let stDrag = { active: false, pointerId: -1, startX: 0, startY: 0, lastDx: 0, horizontal: false };
+  stage.addEventListener('pointerdown', (e) => {
+    stDrag = { active: true, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, lastDx: 0, horizontal: false };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!stDrag.active || e.pointerId !== stDrag.pointerId) return;
+    const dx = e.clientX - stDrag.startX;
+    const dy = e.clientY - stDrag.startY;
+    if (!stDrag.horizontal) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) { stDrag.active = false; return; }
+      if (Math.abs(dx) > 12) stDrag.horizontal = true;
+    }
+    if (stDrag.horizontal) stDrag.lastDx = dx;
+  });
+  stage.addEventListener('pointerup', (e) => {
+    if (!stDrag.active || e.pointerId !== stDrag.pointerId) return;
+    const { horizontal, lastDx } = stDrag;
+    stDrag.active = false;
+    if (horizontal && Math.abs(lastDx) > 36) setState(lastDx > 0);
+    else if (!horizontal && Math.abs(e.clientX - stDrag.startX) < 10 && Math.abs(e.clientY - stDrag.startY) < 10) toggle();
+  });
+  stage.addEventListener('pointercancel', () => { stDrag.active = false; });
   stage.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
   });
+
   window.addEventListener('ac:toggle', toggle);
 
   // Invita a tocar el botón solo en pantallas con puntero fino (evita bloquear taps en móvil)

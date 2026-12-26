@@ -80,12 +80,15 @@ import { site, waLink, navLinks } from '../data/site';
     </div>
   </div>
 
-  <!-- Efecto interactivo de letras de hielo: "REFRIGERACIÓN" -->
+  <!-- Efecto interactivo de letras de hielo: "REFRIGERACIÓN" + "eficiente y limpia" -->
   <div class="footer-wordmark-wrap relative z-10 mt-10 px-3 text-center select-none" aria-hidden="true">
     <p class="footer-wordmark inline-flex flex-nowrap items-center justify-center font-display text-[9.6vw] leading-none font-bold tracking-[0.04em] uppercase sm:text-[8.8vw]">
       {'REFRIGERACIÓN'.split('').map((ch, i) => (
         <span class="fw-char inline-block" style={`--i:${i}`}>{ch}</span>
       ))}
+    </p>
+    <p class="mt-2 font-display text-xs font-medium tracking-[0.38em] text-ice-2/70 uppercase sm:text-sm">
+      Eficiente y limpia
     </p>
   </div>
 
@@ -99,7 +102,7 @@ import { site, waLink, navLinks } from '../data/site';
         rel="noopener"
         class="font-display font-semibold tracking-wide text-ice-2 underline-offset-4 transition hover:text-snow hover:underline"
       >
-        Waveframe
+        Waveframe Studio
       </a>
     </p>
   </div>
