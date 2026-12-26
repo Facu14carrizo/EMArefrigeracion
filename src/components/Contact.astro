@@ -96,8 +96,16 @@ import { site, waLink, navLinks } from '../data/site';
     </p>
   </div>
 
-  <div class="footer-bottom relative z-10 mx-auto mt-6 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-white/10 px-5 pt-6 text-xs text-snow/45 sm:flex-row">
+  <div class="footer-bottom relative z-10 mx-auto mt-6 flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/10 px-5 pt-6 text-xs text-snow/45 sm:flex-row">
     <p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
+    <a
+      href="#top"
+      aria-label="Volver arriba"
+      class="group inline-flex items-center gap-2 rounded-full border border-ice/25 bg-ice/[.08] px-4 py-2 font-display text-xs font-medium text-ice-2 transition hover:border-ice/60 hover:bg-ice/15 hover:text-snow"
+    >
+      Volver arriba
+      <Icon name="arrow" class="size-3.5 -rotate-90 transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={2.2} />
+    </a>
     <p>
       Desarrollado por{' '}
       <a
