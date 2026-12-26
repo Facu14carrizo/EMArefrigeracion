@@ -3,50 +3,50 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { site, waLink, services, navLinks } from '../data/site';
 ---
-<section id="contacto" class="relative overflow-hidden pt-8 pb-20 sm:pb-24">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="cta-card relative overflow-hidden rounded-[2.5rem] border border-ice/20 bg-linear-to-br from-sky-500/20 via-ink-2 to-ink-2 p-8 sm:p-14">
-      <div class="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-ice/20 blur-[120px]"></div>
-      <div class="relative grid gap-12 lg:grid-cols-2 lg:items-center">
-        <div>
+<section id="contacto" class="relative overflow-hidden pt-8 pb-16 sm:pb-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-5">
+    <div class="cta-card relative overflow-hidden rounded-3xl border border-ice/20 bg-linear-to-br from-sky-500/20 via-ink-2 to-ink-2 p-5 sm:rounded-[2.5rem] sm:p-12 lg:p-14">
+      <div class="pointer-events-none absolute -top-40 -right-40 size-[420px] rounded-full bg-ice/20 blur-[110px] sm:size-[520px]"></div>
+      <div class="relative grid min-w-0 gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+        <div class="min-w-0">
           <p class="eyebrow mb-4">Hablemos</p>
-          <h2 class="cta-title font-display text-5xl leading-[0.98] font-semibold tracking-tight sm:text-7xl">
+          <h2 class="cta-title font-display text-4xl leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
             ¿Tu aire no<br />enfría como antes?
           </h2>
-          <p class="mt-6 max-w-md text-lg text-snow/65">
+          <p class="mt-4 max-w-md text-base text-snow/65 sm:mt-6 sm:text-lg">
             Escribinos por WhatsApp, mandanos fotos del equipo y te pasamos un presupuesto claro, sin vueltas.
           </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href={waLink()} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 rounded-full bg-ice px-7 py-4 font-semibold text-ink transition hover:bg-ice-2">
+          <div class="mt-6 flex flex-wrap gap-3 sm:mt-8">
+            <a href={waLink()} target="_blank" rel="noopener" class="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full bg-ice px-6 py-3.5 font-semibold text-ink transition hover:bg-ice-2 sm:flex-none sm:px-7 sm:py-4">
               <Icon name="whatsapp" class="size-5" strokeWidth={2} /> WhatsApp
             </a>
-            <a href={`tel:${site.phoneTel}`} class="inline-flex items-center gap-2.5 rounded-full border border-white/15 px-7 py-4 font-medium transition hover:border-white/40">
+            <a href={`tel:${site.phoneTel}`} class="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full border border-white/15 px-6 py-3.5 font-medium whitespace-nowrap transition hover:border-white/40 sm:flex-none sm:px-7 sm:py-4">
               <Icon name="phone" class="size-4" /> {site.phoneDisplay}
             </a>
           </div>
         </div>
 
-        <form id="wa-form" class="glass grid gap-4 rounded-3xl p-6 sm:p-8">
-          <p class="font-display text-xl font-semibold">Pedí tu presupuesto en 30 segundos</p>
-          <label class="grid gap-1.5 text-sm text-snow/60">Nombre
-            <input name="nombre" required autocomplete="name" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Tu nombre" />
+        <form id="wa-form" class="glass grid w-full min-w-0 gap-4 rounded-2xl p-4 sm:rounded-3xl sm:p-8">
+          <p class="font-display text-lg font-semibold sm:text-xl">Pedí tu presupuesto en 30 segundos</p>
+          <label class="grid min-w-0 gap-1.5 text-sm text-snow/60">Nombre
+            <input name="nombre" required autocomplete="name" class="w-full min-w-0 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Tu nombre" />
           </label>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <label class="grid gap-1.5 text-sm text-snow/60">Zona / Barrio
-              <input name="zona" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: General Pacheco" />
+          <div class="grid min-w-0 gap-4 sm:grid-cols-2">
+            <label class="grid min-w-0 gap-1.5 text-sm text-snow/60">Zona / Barrio
+              <input name="zona" class="w-full min-w-0 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: General Pacheco" />
             </label>
-            <label class="grid gap-1.5 text-sm text-snow/60">Servicio
-              <select name="servicio" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice">
+            <label class="grid min-w-0 gap-1.5 text-sm text-snow/60">Servicio
+              <select name="servicio" class="w-full min-w-0 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice">
                 {services.map((s) => (
                   <option class="bg-ink" disabled={s.comingSoon}>{s.comingSoon ? `${s.title} (Próximamente)` : s.title}</option>
                 ))}
               </select>
             </label>
           </div>
-          <label class="grid gap-1.5 text-sm text-snow/60">Contanos qué necesitás
-            <textarea name="mensaje" rows="3" class="resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: el aire gotea y no enfría bien"></textarea>
+          <label class="grid min-w-0 gap-1.5 text-sm text-snow/60">Contanos qué necesitás
+            <textarea name="mensaje" rows="3" class="w-full min-w-0 resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-snow outline-none transition focus:border-ice" placeholder="Ej: el aire gotea y no enfría bien"></textarea>
           </label>
-          <button type="submit" class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#22c55e] px-6 py-4 font-semibold text-ink transition hover:bg-[#4ade80]">
+          <button type="submit" class="mt-1 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#22c55e] px-6 py-3.5 font-semibold text-ink transition hover:bg-[#4ade80] sm:py-4">
             <Icon name="whatsapp" class="size-5" strokeWidth={2} /> Enviar por WhatsApp
           </button>
         </form>
@@ -55,34 +55,51 @@ import { site, waLink, services, navLinks } from '../data/site';
   </div>
 </section>
 
-<footer class="site-footer relative overflow-hidden border-t border-white/10 py-14">
-  <!-- Línea de brillo animada arriba -->
-  <div class="footer-glow pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-ice to-transparent opacity-70"></div>
-  <div class="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[70vw] -translate-x-1/2 rounded-full bg-ice/10 blur-[110px]"></div>
+<footer class="site-footer relative overflow-hidden border-t border-white/10 bg-ink pt-16 pb-10">
+  <!-- Fondo animado: grilla sutil + auroras frías + línea superior brillante -->
+  <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.03)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_bottom,black_20%,transparent_75%)]"></div>
+  <div class="footer-aurora footer-aurora-1 pointer-events-none absolute -bottom-28 -left-24 h-72 w-[60vw] rounded-full bg-ice/20 blur-[120px]"></div>
+  <div class="footer-aurora footer-aurora-2 pointer-events-none absolute -right-24 -bottom-20 h-72 w-[55vw] rounded-full bg-sky-600/20 blur-[120px]"></div>
+  <div class="footer-glow pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-ice to-transparent opacity-80"></div>
+  <div class="footer-beam pointer-events-none absolute top-0 left-0 h-[2px] w-40 bg-linear-to-r from-transparent via-white to-transparent blur-[1px]"></div>
 
-  <div class="relative mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.3fr_1fr_1fr]">
+  <div class="relative z-10 mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.3fr_1fr_1fr]">
     <div class="footer-col">
       <Logo size="md" />
-      <p class="mt-4 max-w-xs text-sm text-snow/50">{site.tagline} Instalación, mantenimiento y reparación de aire acondicionado y heladeras.</p>
+      <p class="mt-4 max-w-xs text-sm text-snow/55">{site.tagline} Instalación, mantenimiento y reparación de aire acondicionado y heladeras.</p>
+      <span class="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
+        <span class="relative flex size-2">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+        </span>
+        Turnos disponibles en Zona Norte
+      </span>
     </div>
     <div class="footer-col">
       <p class="mb-4 text-xs tracking-widest text-snow/40 uppercase">Secciones</p>
-      <ul class="grid gap-2 text-sm text-snow/70">
-        {navLinks.map((l) => <li><a href={l.href} class="transition hover:text-ice-2">{l.label}</a></li>)}
+      <ul class="grid gap-2.5 text-sm text-snow/70">
+        {navLinks.map((l) => <li><a href={l.href} class="transition hover:translate-x-1 hover:text-ice-2 inline-block">{l.label}</a></li>)}
       </ul>
     </div>
     <div class="footer-col">
       <p class="mb-4 text-xs tracking-widest text-snow/40 uppercase">Contacto</p>
       <ul class="grid gap-3 text-sm text-snow/70">
-        <li class="flex items-center gap-2"><Icon name="phone" class="size-4 text-ice" /><a href={`tel:${site.phoneTel}`} class="transition hover:text-ice-2">{site.phoneDisplay}</a></li>
-        <li class="flex items-center gap-2"><Icon name="whatsapp" class="size-4 text-ice" /><a href={waLink()} target="_blank" rel="noopener" class="transition hover:text-ice-2">WhatsApp</a></li>
-        <li class="flex items-center gap-2"><Icon name="pin" class="size-4 text-ice" />{site.city}</li>
-        <li class="flex items-center gap-2"><Icon name="clock" class="size-4 text-ice" />{site.hours}</li>
+        <li class="flex items-center gap-2.5"><Icon name="phone" class="size-4 shrink-0 text-ice" /><a href={`tel:${site.phoneTel}`} class="transition hover:text-ice-2">{site.phoneDisplay}</a></li>
+        <li class="flex items-center gap-2.5"><Icon name="whatsapp" class="size-4 shrink-0 text-ice" /><a href={waLink()} target="_blank" rel="noopener" class="transition hover:text-ice-2">WhatsApp</a></li>
+        <li class="flex items-center gap-2.5"><Icon name="pin" class="size-4 shrink-0 text-ice" /><span>{site.city}</span></li>
+        <li class="flex items-center gap-2.5"><Icon name="clock" class="size-4 shrink-0 text-ice" /><span>{site.hours}</span></li>
       </ul>
     </div>
   </div>
 
-  <div class="footer-bottom relative mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-white/5 px-5 pt-6 text-xs text-snow/40 sm:flex-row">
+  <!-- Marca gigante de fondo que se desliza con el scroll -->
+  <div class="pointer-events-none relative mt-10 overflow-hidden select-none" aria-hidden="true">
+    <p class="footer-wordmark font-display text-[17vw] leading-[0.82] font-bold tracking-tighter whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(125_211_252/.18)] sm:text-[13vw]">
+      EMA REFRIGERACIÓN · EMA REFRIGERACIÓN
+    </p>
+  </div>
+
+  <div class="footer-bottom relative z-10 mx-auto mt-6 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-white/10 px-5 pt-6 text-xs text-snow/45 sm:flex-row">
     <p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
     <p>
       Desarrollado por{' '}
@@ -90,13 +107,36 @@ import { site, waLink, services, navLinks } from '../data/site';
         href="https://waveframe.com.ar"
         target="_blank"
         rel="noopener"
-        class="font-display font-semibold tracking-wide text-ice-2 transition hover:text-snow"
+        class="font-display font-semibold tracking-wide text-ice-2 underline-offset-4 transition hover:text-snow hover:underline"
       >
         Waveframe
       </a>
     </p>
   </div>
 </footer>
+
+<style>
+  @keyframes aurora-drift-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+    50% { transform: translate(12%, -18%) scale(1.18); opacity: 1; }
+  }
+  @keyframes aurora-drift-2 {
+    0%, 100% { transform: translate(0, 0) scale(1.05); opacity: 0.6; }
+    50% { transform: translate(-14%, -15%) scale(0.92); opacity: 0.95; }
+  }
+  @keyframes beam-sweep {
+    0% { transform: translateX(-160px); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(calc(100vw + 160px)); opacity: 0; }
+  }
+  .footer-aurora-1 { animation: aurora-drift-1 9s ease-in-out infinite; }
+  .footer-aurora-2 { animation: aurora-drift-2 11s ease-in-out infinite; }
+  .footer-beam { animation: beam-sweep 5.5s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .footer-aurora-1, .footer-aurora-2, .footer-beam { animation: none; }
+  }
+</style>
 
 <!-- Botón flotante WhatsApp -->
 <a
@@ -143,6 +183,10 @@ import { site, waLink, services, navLinks } from '../data/site';
     gsap.fromTo('.footer-glow', { scaleX: 0.2, opacity: 0.2 }, {
       scaleX: 1, opacity: 0.9, duration: 1.2, ease: 'power2.out',
       scrollTrigger: { trigger: '.site-footer', start: 'top 92%', once: true },
+    });
+    gsap.fromTo('.footer-wordmark', { xPercent: 0 }, {
+      xPercent: -24, ease: 'none',
+      scrollTrigger: { trigger: '.site-footer', start: 'top bottom', end: 'bottom bottom', scrub: 0.5 },
     });
     gsap.from('.wa-float', { scale: 0, duration: 0.8, ease: 'back.out(2)', delay: 2 });
   }
