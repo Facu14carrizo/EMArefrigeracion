@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emarefrigeracion.com.ar/sitemap.xml

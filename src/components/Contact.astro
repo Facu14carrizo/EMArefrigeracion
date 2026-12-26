@@ -80,15 +80,19 @@ import { site, waLink, navLinks } from '../data/site';
     </div>
   </div>
 
-  <!-- Efecto interactivo de letras de hielo: "REFRIGERACIÓN" + "eficiente y limpia" -->
-  <div class="footer-wordmark-wrap relative z-10 mt-10 px-3 text-center select-none" aria-hidden="true">
-    <p class="footer-wordmark inline-flex flex-nowrap items-center justify-center font-display text-[9.6vw] leading-none font-bold tracking-[0.04em] uppercase sm:text-[8.8vw]">
+  <!-- Efecto interactivo de letras de hielo: "REFRIGERACIÓN" + "EFICIENTE Y LIMPIA" -->
+  <div class="footer-wordmark-wrap relative z-10 mt-10 flex flex-col items-center gap-1.5 px-3 text-center select-none" aria-hidden="true">
+    <p class="footer-wordmark inline-flex flex-nowrap items-center justify-center font-display text-[9.4vw] leading-none font-bold tracking-[0.04em] uppercase sm:text-[8.6vw]">
       {'REFRIGERACIÓN'.split('').map((ch, i) => (
         <span class="fw-char inline-block" style={`--i:${i}`}>{ch}</span>
       ))}
     </p>
-    <p class="mt-2 font-display text-xs font-medium tracking-[0.38em] text-ice-2/70 uppercase sm:text-sm">
-      Eficiente y limpia
+    <p class="footer-wordmark inline-flex flex-nowrap items-center justify-center font-display text-[5.1vw] leading-none font-bold tracking-[0.08em] uppercase sm:text-[4.4vw]">
+      {'EFICIENTE Y LIMPIA'.split('').map((ch, i) => (
+        ch === ' '
+          ? <span class="inline-block w-[0.38em]" />
+          : <span class="fw-char inline-block" style={`--i:${i + 13}`}>{ch}</span>
+      ))}
     </p>
   </div>
 
